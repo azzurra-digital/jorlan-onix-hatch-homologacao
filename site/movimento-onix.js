@@ -155,7 +155,18 @@ export function createOnixMotion(host, profile, onPark, onError, onLead) {
           continue;
         }
         if(destroyed || index!==target || !visible || document.hidden) continue;
-        await transition(active,next);
+        if (!active) {
+          // The initial poster is already parked. Swap it for decoded layers in place.
+          // Animate only later changes, when there is a previous car to drive out.
+          next.startAngle = 0;
+          pose(next,0,0,0,1,0);
+          host.append(next.element);
+          host.dataset.phase = 'parado';
+          host.parentElement.dataset.layers = 'on';
+          onLead?.(index,false);
+        } else {
+          await transition(active,next);
+        }
         if(destroyed) break;
         active=next;
         onPark(index);
