@@ -8,16 +8,26 @@
     right:calc(10px + env(safe-area-inset-right, 0px));
     width:48px; height:48px; padding:0; border:1px solid #c9e8d6; border-radius:50%;
     background:#effaf2; color:#136943; box-shadow:0 5px 18px #10335333;
-    transition:transform 230ms ease,opacity 180ms ease,visibility 0s;
+    transition:bottom 230ms ease;
   }
   .j-floating-contact :is(.j-floating-portrait,.j-floating-label) { display:none; }
   .j-floating-contact .j-floating-channel {
     display:block; width:27px; height:27px;
     background:currentColor; mask:url("assets/whatsapp.png") center/contain no-repeat;
   }
+  #jorlan-veiculos-app .j-mobile-filter-dock {
+    left:calc(50% - 28px);
+    bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+    max-width:calc(100% - 112px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    box-sizing:border-box;
+  }
+  #jorlan-veiculos-app .j-mobile-filter-dock > * { flex-shrink:0; }
   #jorlan-veiculos-app:has(.j-mobile-filter-dock[data-visible="true"]) .j-floating-contact {
-    opacity:0; visibility:hidden; pointer-events:none; transform:translateY(16px);
-    transition:transform 200ms ease,opacity 160ms ease,visibility 0s 160ms;
+    bottom:calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  @media (max-width:350px) {
+    #jorlan-veiculos-app .j-mobile-filter-dock { gap:6px; padding-right:9px; }
+    #jorlan-veiculos-app .j-mobile-filter-count { padding-inline-start:6px; }
   }
   body:has(dialog[open]) #jorlan-veiculos-app .j-floating-contact {
     visibility:hidden; pointer-events:none; transition:none;
