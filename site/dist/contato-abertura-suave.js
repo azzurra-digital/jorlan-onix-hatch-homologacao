@@ -133,6 +133,7 @@
         const [phone, setPhone] = useState('');
         const errorId = React.useId(), heading = useRef(null);
         const [error, setError] = useState(null);
+        const errorCount = useRef(0);
         function submitContact(event) {
             event.preventDefault();
             const cleanName = name.trim().replace(/\s+/g, ' ');
@@ -141,9 +142,11 @@
             const invalid = !/\p{L}/u.test(cleanName) ? ['nome', 'Informe seu nome.'] :
                 !/^\+?[\d ().-]+$/.test(phone.trim()) || !/^[1-9]\d(?:[2-5]\d{7}|9\d{8})$/.test(local)
                     ? ['telefone', 'Informe um telefone válido com DDD.'] : null;
-            setError(invalid);
+            setError(invalid ? { name: invalid[0], text: invalid[1], sequence: ++errorCount.current } : null);
             if (invalid) {
-                event.currentTarget.elements[invalid[0]].focus();
+                const field = event.currentTarget.elements[invalid[0]];
+                field.focus({ preventScroll: true });
+                field.scrollIntoView({ block: 'nearest', behavior: 'instant' });
                 return;
             }
             const tail = local.slice(2);
@@ -236,10 +239,9 @@
                 React.createElement(Vehicle, { context: context }),
                 !details ? React.createElement("form", { className: "jc-wa-contact-form", noValidate: true, onSubmit: submitContact },
                     React.createElement("label", { className: "jc-field" }, "Seu nome",
-                        React.createElement("input", { name: "nome", autoComplete: "name", placeholder: "Nome e sobrenome", required: true, maxLength: 100, value: name, onChange: e => { setName(e.target.value); setError(null); }, "aria-invalid": error?.[0] === 'nome' || undefined, "aria-describedby": error?.[0] === 'nome' ? errorId : undefined })),
+                        React.createElement("input", { name: "nome", autoComplete: "name", placeholder: "Nome e sobrenome", required: true, maxLength: 100, value: name, onChange: e => { setName(e.target.value); setError(null); }, "aria-invalid": error?.name === 'nome' || undefined, "aria-describedby": error?.name === 'nome' ? errorId : undefined })),
                     React.createElement("label", { className: "jc-field" }, "Seu telefone",
-                        React.createElement("input", { name: "telefone", type: "tel", autoComplete: "tel", placeholder: "(31) 99999-9999", required: true, maxLength: 24, value: phone, onChange: e => { setPhone(e.target.value); setError(null); }, "aria-invalid": error?.[0] === 'telefone' || undefined, "aria-describedby": error?.[0] === 'telefone' ? errorId : undefined })),
-                    error && React.createElement("p", { className: "jc-wa-note", id: errorId, role: "alert" }, error[1]),
+                        React.createElement("input", { name: "telefone", type: "tel", autoComplete: "tel", placeholder: "(31) 99999-9999", required: true, maxLength: 24, value: phone, onChange: e => { setPhone(e.target.value); setError(null); }, "aria-invalid": error?.name === 'telefone' || undefined, "aria-describedby": error?.name === 'telefone' ? errorId : undefined })),
                     React.createElement("p", { className: "jc-wa-note" }, "Seu nome e telefone serão incluídos na mensagem que você poderá enviar no WhatsApp."),
                     React.createElement("button", { className: "jc-primary jc-green", type: "submit" }, "Continuar para o WhatsApp"))
                 : React.createElement(React.Fragment, null,
@@ -263,6 +265,7 @@
                                 seconds,
                                 " ",
                                 seconds === 1 ? 'segundo' : 'segundos'))))))),
+            error && React.createElement(ValidationToast, { key: error.sequence, notice: error, id: errorId }),
             notice && React.createElement(ValidationToast, { key: notice.sequence, notice: notice, id: noticeId }));
     }
     function intentSelected(form, id) { return id === 'used' ? form.used : form.payment === id; }

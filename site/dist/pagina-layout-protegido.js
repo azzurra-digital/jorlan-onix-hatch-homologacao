@@ -980,6 +980,58 @@
         ['Turbo', 'motor turbo'], ['Automático', 'câmbio automático'], ['Flex', 'motor flex'],
         ['6 airbags', '6 airbags'], ['Chave presencial', 'chave presencial'], ['Rodas de liga leve', 'rodas de liga leve']
     ]);
+    function comparisonHighlights(offer, other) {
+        // Catalogue-wide safety features; offer-specific warranty comes only from its own offer.
+        const sharedEquipment = ['6 airbags', 'Controle de estabilidade'];
+        const exactEquipment = {
+            'onix-activ-2027': ['Chave presencial', 'Roda de Liga', 'Faróis Full LED']
+        };
+        const explicit = [
+            ...(/\bturbo\b/i.test(offer.name) ? ['Turbo'] : []),
+            ...(/\b(?:automático|AT)\b/i.test(offer.name) ? ['Automático'] : []),
+            ...(/\bMT\b/i.test(offer.name) ? ['Câmbio manual'] : [])
+        ];
+        const recorded = offer.benefits.filter(value => benefitArt[value] && !/taxa/i.test(value));
+        const has = new Set();
+        return [...recorded, ...explicit, ...(exactEquipment[offer.slug] || []), ...sharedEquipment]
+            .filter(value => {
+                const label = benefitArt[value]?.[0] || value;
+                if (has.has(label)) return false;
+                has.add(label);
+                return true;
+            })
+            .sort((a, b) => Number(other.benefits.includes(a)) - Number(other.benefits.includes(b)));
+    }
+    function CompareHighlights({ items }) {
+        const [active, setActive] = useState(0);
+        const ref = useRef(null);
+        useEffect(() => {
+            if (items.length < 2) return;
+            const motion = matchMedia('(prefers-reduced-motion: reduce)');
+            let timer = 0, inView = false;
+            function sync() {
+                clearInterval(timer);
+                if (inView && !document.hidden && !motion.matches)
+                    timer = setInterval(() => setActive(i => (i + 1) % items.length), 5600);
+            }
+            const observer = new IntersectionObserver(([entry]) => { inView = entry.intersectionRatio >= .5; sync(); }, { threshold: .5 });
+            observer.observe(ref.current);
+            motion.addEventListener('change', sync);
+            document.addEventListener('visibilitychange', sync);
+            return () => {
+                clearInterval(timer);
+                observer.disconnect();
+                motion.removeEventListener('change', sync);
+                document.removeEventListener('visibilitychange', sync);
+            };
+        }, [items.length]);
+        return React.createElement("div", { className: "j-compare-highlight", ref: ref },
+            React.createElement("button", { type: "button", className: "j-compare-highlight-cycle",
+                "aria-label": 'Próximo diferencial. ' + items.map(value => benefitArt[value]?.[0] || value).join(', '),
+                onClick: () => setActive(i => (i + 1) % items.length)
+            }, items.map((value, index) => React.createElement("span", { key: value, "aria-hidden": "true",
+                "data-current": index === active }, React.createElement(Benefit, { value: value })))));
+    }
     function comparisonReading(pair, topic, items) {
         const [first, second] = pair;
         const names = pair.map(offer => offer.name.replace(/\s+20\d\d$/, ''));
@@ -1353,9 +1405,8 @@
             React.createElement("div", { className: "j-compare-pair" }, pair.map((offer, i) => {
                 const other = pair[1 - i];
                 const match = offer.name.match(/^(.*) (20\d\d)$/);
-                const distinct = offer.benefits.filter(value => benefitArt[value] && !other.benefits.includes(value));
-                const benefit = distinct.find(value => !/taxa|garantia/i.test(value)) || distinct[0] || offer.benefits.find(value => benefitArt[value]);
-                return React.createElement("article", { className: "j-compare-choice", "data-zero-highlight": /taxa\s*(?:0|zero)/i.test(benefit || ""), key: i, "aria-label": label(offer) },
+                const highlights = comparisonHighlights(offer, other);
+                return React.createElement("article", { className: "j-compare-choice", "data-zero-highlight": false, key: i, "aria-label": label(offer) },
                     React.createElement("header", null,
                         React.createElement("h3", null, match ? React.createElement(React.Fragment, null,
                             match[1],
@@ -1375,7 +1426,7 @@
                     React.createElement("div", { className: "j-compare-car-stage" },
                         React.createElement("img", { key: offer.slug, alt: "", loading: "lazy", width: "970", height: "405", src: comparisonPhoto(offer) })),
                     React.createElement("footer", null,
-                        React.createElement("div", { className: "j-compare-highlight" }, benefit && React.createElement(Benefit, { value: benefit })),
+                        React.createElement(CompareHighlights, { key: offer.slug, items: highlights }),
                         React.createElement("a", { href: '#oferta-' + offer.slug, className: "j-compare-deal", "aria-label": 'Ver oferta de ' + label(offer) },
                             React.createElement("svg", { width: "22", height: "22", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinejoin: "round", "aria-hidden": "true" },
                                 React.createElement("path", { d: "M3 12.1 12.4 3h6.8a1.7 1.7 0 0 1 1.7 1.7v6.8l-9.1 9.3a1.5 1.5 0 0 1-2.1 0L3 14.2a1.5 1.5 0 0 1 0-2.1Z" }),
