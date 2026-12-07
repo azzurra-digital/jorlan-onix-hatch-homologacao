@@ -128,12 +128,36 @@
             const city=data.shortCity ? " "+data.shortCity : "";
             return "Olá, Jorlan"+city+"! Quero saber mais sobre "+context.name+".";
         });
+        const [details, setDetails] = useState(null);
+        const [name, setName] = useState('');
+        const [phone, setPhone] = useState('');
+        const errorId = React.useId(), heading = useRef(null);
+        const [error, setError] = useState(null);
+        function submitContact(event) {
+            event.preventDefault();
+            const cleanName = name.trim().replace(/\s+/g, ' ');
+            const digits = phone.replace(/\D/g, '');
+            const local = digits.length > 11 && digits.startsWith('55') ? digits.slice(2) : digits;
+            const invalid = !/\p{L}/u.test(cleanName) ? ['nome', 'Informe seu nome.'] :
+                !/^\+?[\d ().-]+$/.test(phone.trim()) || !/^[1-9]\d(?:[2-5]\d{7}|9\d{8})$/.test(local)
+                    ? ['telefone', 'Informe um telefone válido com DDD.'] : null;
+            setError(invalid);
+            if (invalid) {
+                event.currentTarget.elements[invalid[0]].focus();
+                return;
+            }
+            const tail = local.slice(2);
+            setDetails({ name: cleanName, phone: '(' + local.slice(0, 2) + ') ' + tail.slice(0, -4) + '-' + tail.slice(-4) });
+        }
+        useEffect(() => { if (details) heading.current?.focus({ preventScroll: true }); }, [details]);
         const [paused, setPaused] = useState(false);
         const [left, setLeft] = useState(5000);
         const noticeId = React.useId(), [notice, setNotice] = useState(null);
         const remaining = useRef(5000), deadline = useRef(0), done = useRef(false), manualPause = useRef(false);
-        const url = 'https://wa.me/' + context.phone + '?text=' + encodeURIComponent(message.trim());
+        const url = details && 'https://wa.me/' + context.phone + '?text=' +
+            encodeURIComponent(message.trim() + '\n\nNome: ' + details.name + '\nTelefone: ' + details.phone);
         const action = useRef(null);
+        const [redirected, setRedirected] = useState(false);
         function pause() {
             manualPause.current = true;
             if (deadline.current)
@@ -149,11 +173,12 @@
             }
             remaining.current = 5000;
             setLeft(5000);
+            setRedirected(false);
             manualPause.current = false;
             setPaused(false);
         }
         useEffect(() => {
-            if (paused || done.current)
+            if (!details || paused || done.current || redirected)
                 return;
             function stopClock() {
                 if (deadline.current)
@@ -165,8 +190,13 @@
                     return;
                 const next = Math.max(0, deadline.current - performance.now());
                 setLeft(next);
-                if (next === 0)
-                    action.current?.click();
+                if (next === 0 && action.current?.href) {
+                    stopClock();
+                    clearInterval(timer);
+                    setRedirected(true);
+                    // Same-tab HTTPS navigation: no delayed popup or app-scheme dependency.
+                    window.location.assign(action.current.href);
+                }
             }
             function sync() {
                 if (document.hidden)
@@ -178,7 +208,7 @@
             const timer = setInterval(tick, 75);
             document.addEventListener('visibilitychange', sync);
             return () => { clearInterval(timer); document.removeEventListener('visibilitychange', sync); stopClock(); };
-        }, [paused]);
+        }, [details, paused, redirected]);
         const [closing,setClosing]=useState(false), closingTimer=useRef(null);
         useEffect(()=>()=>clearTimeout(closingTimer.current),[]);
         function dismiss() {
@@ -195,7 +225,7 @@
                     React.createElement(Identity, { data: data }),
                     React.createElement(Close, { onClose: dismiss })),
                 React.createElement("div", { className: "jc-heading" },
-                    React.createElement("h2", null,
+                    React.createElement("h2", { ref: heading, tabIndex: -1 },
                         "Vamos falar do seu ",
                         data.word,
                         "?"),
@@ -204,21 +234,22 @@
                         data.shortCity,
                         ".")),
                 React.createElement(Vehicle, { context: context }),
+                !details ? React.createElement("form", { className: "jc-wa-contact-form", noValidate: true, onSubmit: submitContact },
+                    React.createElement("label", { className: "jc-field" }, "Seu nome",
+                        React.createElement("input", { name: "nome", autoComplete: "name", placeholder: "Nome e sobrenome", required: true, maxLength: 100, value: name, onChange: e => { setName(e.target.value); setError(null); }, "aria-invalid": error?.[0] === 'nome' || undefined, "aria-describedby": error?.[0] === 'nome' ? errorId : undefined })),
+                    React.createElement("label", { className: "jc-field" }, "Seu telefone",
+                        React.createElement("input", { name: "telefone", type: "tel", autoComplete: "tel", placeholder: "(31) 99999-9999", required: true, maxLength: 24, value: phone, onChange: e => { setPhone(e.target.value); setError(null); }, "aria-invalid": error?.[0] === 'telefone' || undefined, "aria-describedby": error?.[0] === 'telefone' ? errorId : undefined })),
+                    error && React.createElement("p", { className: "jc-wa-note", id: errorId, role: "alert" }, error[1]),
+                    React.createElement("p", { className: "jc-wa-note" }, "Seu nome e telefone serão incluídos na mensagem que você poderá enviar no WhatsApp."),
+                    React.createElement("button", { className: "jc-primary jc-green", type: "submit" }, "Continuar para o WhatsApp"))
+                : React.createElement(React.Fragment, null,
                 React.createElement("label", { className: "jc-field" },
                     "Sua mensagem",
                     React.createElement("textarea", { rows: "3", value: message, onFocus: pause, onBlur: finishEditing, "aria-invalid": notice ? true : undefined, "aria-describedby": notice ? noticeId : undefined, onChange: e => { pause(); setMessage(e.target.value); if (e.target.value.trim())
                             setNotice(null); } })),
                 React.createElement("div", { className: "jc-wa-actions" },
                     React.createElement("a", { className: "jc-primary jc-green", ref: action, href: message.trim() ? url : undefined, "aria-disabled": !message.trim(), onClick: e => {
-                            if (done.current || !message.trim()) {
-                                e.preventDefault();
-                                return;
-                            }
-                            e.preventDefault();
-                            const href = e.currentTarget.href;
-                            done.current = true;
-                            onClose();
-                            window.location.assign(href);
+                            if (done.current || !message.trim()) e.preventDefault();
                         } },
                         React.createElement("img", { src: data.base + 'assets/whatsapp.png', alt: "", width: "22", height: "22" }),
                         "Abrir WhatsApp agora"),
@@ -226,12 +257,12 @@
                         React.createElement("svg", { "aria-hidden": "true", width: "21", height: "21", viewBox: "0 0 24 24" },
                             React.createElement("circle", { cx: "12", cy: "12", r: "9", fill: "none", stroke: "#dbe6ed", strokeWidth: "3" }),
                             React.createElement("circle", { cx: "12", cy: "12", r: "9", pathLength: "100", fill: "none", stroke: "#2177b7", strokeWidth: "3", strokeLinecap: "round", transform: "rotate(-90 12 12)", strokeDasharray: "100", strokeDashoffset: 100 * (1 - left / 5000) })),
-                        React.createElement("span", null, paused ? 'Contagem pausada durante a edição' : React.createElement(React.Fragment, null,
+                        React.createElement("span", null, paused ? 'Contagem pausada durante a edição' : redirected ? 'Se o WhatsApp não abrir, toque no botão acima.' : React.createElement(React.Fragment, null,
                             "Abrindo em ",
                             React.createElement("b", null,
                                 seconds,
                                 " ",
-                                seconds === 1 ? 'segundo' : 'segundos')))))),
+                                seconds === 1 ? 'segundo' : 'segundos'))))))),
             notice && React.createElement(ValidationToast, { key: notice.sequence, notice: notice, id: noticeId }));
     }
     function intentSelected(form, id) { return id === 'used' ? form.used : form.payment === id; }

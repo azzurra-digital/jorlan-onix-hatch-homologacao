@@ -370,7 +370,7 @@
         const value = offer?.price ? offer.price + (offer.priceUnit || '') : '';
         const price = [offer?.priceLabel, value].filter(Boolean).join(' ');
         const image = offer && data.onixMotion ? comparisonPhoto(offer) : offer?.image || data.colors[0]?.image || data.front;
-        const offerText = offer?.priceLabel || offer?.priceUnit ? 'Vi a oferta do ' + name + ' (' + price + ')'
+        const offerText = offer?.expired ? 'Vi o ' + name : offer?.priceLabel || offer?.priceUnit ? 'Vi a oferta do ' + name + ' (' + price + ')'
             : 'Vi o ' + name + (value ? ' por ' + value : '');
         const greeting = store ? 'Olá! Quero conhecer o ' + model + ' na unidade ' + store + '.'
             : offer ? 'Olá! ' + offerText + ' e queria saber mais sobre essa oferta.'
@@ -384,13 +384,10 @@
         const content = React.createElement(React.Fragment, null,
             React.createElement("img", { src: data.base + 'assets/whatsapp.png', alt: "", width: "22", height: "22" }),
             label);
-        if (!data.local && !(data.onixMotion && data.shortCity === 'BH')) {
-            return React.createElement("a", { className: "j-button j-green", href: 'https://wa.me/' + data.phone + '?text=' + encodeURIComponent(context.message), target: "_blank", rel: "noopener noreferrer" }, content);
-        }
         return React.createElement("button", { type: "button", className: "j-button j-green", "aria-haspopup": "dialog", onClick: () => onOpen(context) }, content);
     }
     function FloatingContact({ onOpen }) {
-        return React.createElement("button", { type: "button", className: "j-floating-contact", "aria-haspopup": "dialog", onClick: () => onOpen(contactContext()) },
+        return React.createElement("button", { type: "button", className: "j-floating-contact", "aria-label": "Falar pelo WhatsApp com a Jorlan", "aria-haspopup": "dialog", onClick: () => onOpen(contactContext()) },
             React.createElement("span", { className: "j-floating-portrait", "aria-hidden": "true" },
                 React.createElement("img", { src: data.base + 'assets/atendente-jorlan.webp', alt: "", width: "54", height: "54" })),
             React.createElement("span", { className: "j-floating-label" },
@@ -1471,7 +1468,7 @@
     }
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
     // A garagem fica guardada para reutilização. A vitrine atual não monta este componente.
-    function Garage({ close }) {
+    function Garage({ close, onContact }) {
         const dialog = useRef(null), stage = useRef(null), pointers = useRef(new Map());
         const [photo, setPhoto] = useState(''), [error, setError] = useState('');
         const [paint, setPaint] = useState(0);
@@ -1550,7 +1547,7 @@
                         data.colors.map((c, i) => React.createElement("label", { className: "j-garage-paint", key: c.name, style: { '--paint': c.hex } },
                             React.createElement("input", { type: "radio", name: "garagem-cor", checked: paint === i, onChange: () => setPaint(i), "aria-label": c.name }),
                             React.createElement("i", null)))),
-                    data.phone && React.createElement("a", { className: "j-button j-green", href: 'https://wa.me/' + data.phone + '?text=' + encodeURIComponent(message), target: "_blank", rel: "noopener noreferrer" }, "Consultar nessa cor \u2197"))));
+                    data.phone && React.createElement(ContactButton, { onOpen: onContact, message, label: "Consultar nessa cor" }))));
     }
     function offerEntry(offer) {
         return offer.analysis?.plan?.entryCents ?? offer.analysis?.entryCents;
@@ -2626,7 +2623,7 @@
                             React.createElement("span", null,
                                 "Como chegar",
                                 React.createElement("small", null, "Abrir no Google Maps"))),
-                        React.createElement("button", { type: "button", className: "j-bh-whats", "aria-haspopup": "dialog", onClick: () => onContact({ ...contactContext(null, null, selected.name), phone: data.phone || '553121223000' }), "aria-label": 'Consultar ' + selected.name + ' pelo WhatsApp' },
+                        React.createElement("button", { type: "button", className: "j-bh-whats", "aria-haspopup": "dialog", onClick: () => onContact({ ...contactContext(null, null, selected.name), phone: data.phone }), "aria-label": 'Consultar ' + selected.name + ' pelo WhatsApp' },
                             React.createElement("img", { src: data.base + 'assets/whatsapp.png', width: "20", height: "20", alt: "" }),
                             "WhatsApp")),
                     React.createElement("div", { className: "j-bh-location" },
