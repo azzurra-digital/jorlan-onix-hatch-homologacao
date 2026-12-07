@@ -1,0 +1,60 @@
+.j-tray-toggle{display:none}
+.j-tray-body{display:contents}
+@media(max-width:600px){
+ #jorlan-veiculos-app .j-gallery-mobile-dock {
+   --pill-floor:max(12px,env(safe-area-inset-bottom,0px));
+   --pill-half:min(calc(50vw - 12px),184px);
+   --pill-height:50px;
+   --pill-shadow:0 7px 22px #0d2f5526,0 2px 4px #0d2f5510;
+ }
+ #jorlan-veiculos-app .j-gallery-mobile-dock .j-mobile-filter-dock {
+   min-height:var(--pill-height);bottom:var(--pill-floor);padding:5px 10px 5px 6px;
+   gap:6px;font-size:13px;box-shadow:var(--pill-shadow);
+ }
+ #jorlan-veiculos-app .j-gallery-mobile-dock .j-mobile-filter-icon { width:32px;height:32px;flex:none }
+ #jorlan-veiculos-app .j-gallery-mobile-dock .j-mobile-filter-count {padding-inline-start:6px;font-size:11px}
+ #jorlan-veiculos-app .j-gallery-mobile-dock:has(>.j-comparison-tray) .j-mobile-filter-dock {
+   width:calc(var(--pill-half) - 4px);left:calc(50% - var(--pill-half));transform:translateY(calc(100% + var(--pill-floor)));
+ }
+ #jorlan-veiculos-app .j-gallery-mobile-dock:has(>.j-comparison-tray) .j-mobile-filter-dock[data-visible=true]{transform:translateY(0)}
+ #jorlan-veiculos-app .j-gallery-mobile-dock:has(>.j-comparison-tray) .j-mobile-filter-dock>svg{display:none}
+ #jorlan-veiculos-app .j-gallery-mobile-dock>.j-comparison-tray {
+   z-index:20;position:fixed;left:calc(50% + 4px);bottom:var(--pill-floor);
+   display:block;width:calc(var(--pill-half) - 4px);max-width:none;margin:0;padding:0;border:0;
+   background:transparent;box-shadow:none;opacity:0;visibility:hidden;pointer-events:none;
+   animation:none;transform:translateY(calc(100% + var(--pill-floor)));
+   transition:transform 240ms cubic-bezier(.45,0,.7,.55),opacity 210ms ease-in,visibility 0s 240ms;
+ }
+ #jorlan-veiculos-app .j-gallery-mobile-dock:has(.j-mobile-filter-dock[data-visible=true])>.j-comparison-tray {
+   opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
+   transition:transform 300ms cubic-bezier(.21,.8,.3,1),opacity 220ms ease-out,visibility 0s;
+ }
+ #jorlan-veiculos-app .j-gallery-mobile-dock .j-tray-toggle {
+   display:flex; justify-content:center;align-items:center;gap:6px; width:100%;min-height:var(--pill-height);
+   border:1px solid #103b65;border-radius:999px;background:#143d65;color:#fff;
+   padding:6px;font-size:13px;white-space:nowrap;cursor:pointer;box-shadow:var(--pill-shadow);
+ }
+ #jorlan-veiculos-app .j-tray-count {
+   background:#ffffff25;border-radius:999px;padding:3px 6px;font-size:11px;font-variant-numeric:tabular-nums;
+ }
+ #jorlan-veiculos-app .j-gallery-mobile-dock .j-tray-body {
+   box-sizing:border-box;position:absolute;bottom:calc(100% + 8px);right:0;
+   width:calc(2 * var(--pill-half));max-height:calc(100dvh - 174px);overflow:auto;
+   display:grid;gap:6px;padding:8px;border:1px solid #dae5ef;border-radius:16px;background:white;
+   box-shadow:var(--pill-shadow);visibility:hidden;opacity:0;pointer-events:none;transform:translateY(8px);
+   transition:transform 200ms ease,opacity 150ms ease,visibility 0s 200ms;
+ }
+ #jorlan-veiculos-app .j-gallery-mobile-dock:has(.j-mobile-filter-dock[data-visible=true]) .j-comparison-tray[data-open=true] .j-tray-body {
+   visibility:visible;opacity:1;pointer-events:auto;transform:none;transition-delay:0s;
+ }
+ #jorlan-veiculos-app .j-gallery-mobile-dock .j-tray-slot { justify-content:start;min-height:44px;padding:0 2px 0 7px;gap:6px;border-radius:10px }
+ #jorlan-veiculos-app .j-gallery-mobile-dock .j-tray-slot img { width:50px;height:24px;flex:none }
+ #jorlan-veiculos-app .j-gallery-mobile-dock .j-tray-slot strong { max-width:none;font-size:12px;text-wrap:pretty; }
+ #jorlan-veiculos-app .j-gallery-mobile-dock .j-tray-remove {margin-inline-start:auto;min-width:44px;min-height:44px;font-size:18px}
+ #jorlan-veiculos-app .j-gallery-mobile-dock :is(.j-tray-add,.j-tray-view){min-height:44px;border-radius:10px;font-size:13px}
+ #jorlan-veiculos-app .j-gallery-mobile-dock :is(.j-tray-toggle,.j-mobile-filter-dock):focus-visible{outline:2px solid #3c7cb1;outline-offset:2px}
+ #jorlan-veiculos-app .j-gallery-mobile-dock .j-mobile-filter-region .j-offer-actions{scroll-margin-bottom:calc(var(--pill-floor) + var(--pill-height) + 8px)}
+ @media(prefers-reduced-motion:reduce){
+  #jorlan-veiculos-app .j-gallery-mobile-dock :is(.j-mobile-filter-dock,.j-comparison-tray,.j-tray-body){transition:none!important}
+ }
+}

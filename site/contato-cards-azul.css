@@ -1,0 +1,17 @@
+/* Apenas as ações internas dos cards de ofertas no celular. */
+@media(max-width:600px){
+ #jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions-reveal .j-offer-contact-choices :is(.j-button.j-green,.j-offer-proposal){
+   color:#174b76;
+ }
+ #jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions-reveal .j-offer-contact-choices .j-button.j-green::before{
+   content:"";width:16px;height:16px;flex:0 0 16px;
+   background-color:currentColor;
+   mask:url("assets/whatsapp.png") center / contain no-repeat;
+ }
+ #jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions-reveal .j-offer-contact-choices .j-button.j-green img{display:none}
+}
+
+/* Desconto azul, com menos destaque que o preço principal. */
+@media(max-width:600px){
+ #jorlan-veiculos-app #ofertas .j-gallery .j-offer-saving {color:#315d86}
+}

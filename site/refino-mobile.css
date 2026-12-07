@@ -1,0 +1,120 @@
+
+/* Etapa 1 */
+@media(max-width:600px){
+/* 01 Alinhar a abertura das ofertas abaixo da navegação fixa. */
+#jorlan-veiculos-app .j-offer-list-heading{scroll-margin-top:88px}
+/* 02 Dar recuo certo ao cabeçalho sem espremer o título. */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-head{gap:6px;align-items:center}
+/* 03 Reduzir a distância vertical entre preço e selo. */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-prices{row-gap:3px}
+/* 04 Distinguir desconto do preço com verde escuro de alto contraste. */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-saving{color:#19643d}
+/* 05 Deixar a etiqueta de campanha mais baixa, sem retirar a original. */
+#jorlan-veiculos-app #ofertas .j-gallery .j-mobile-campaign{padding-block:3px;letter-spacing:-.02em}
+/* 06 Alinhar a base do R$ e dos centavos no parcelamento. */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-prices>strong small{letter-spacing:0}
+/* 07 Reservar largura para o texto real dos benefícios. */
+#jorlan-veiculos-app #ofertas .j-gallery .j-benefit-slot{min-width:0;min-height:36px;line-height:1.25}
+/* 08 Facilitar a leitura da condição sem aumentar o bloco. */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-insight{color:#39556b;text-wrap:pretty}
+/* 09 Manter Pedir proposta e Comparar igualmente tocáveis. */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions :is(.j-offer-proposal,.j-compare-card-action button){min-height:44px;line-height:1.1}
+/* 10 Distinção de foco nos três botões dos cards. */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions button:focus-visible{outline:2px solid #245b84;outline-offset:2px}
+}
+
+/* Etapa 2 */
+@media(max-width:600px){
+/* 01 Respeitar a área segura sob a pílula flutuante. */
+#jorlan-veiculos-app .j-mobile-filter-dock{bottom:max(12px,env(safe-area-inset-bottom,0px))}
+/* 02 Deixar o contador menor que o filtro, mas estável. */
+#jorlan-veiculos-app .j-mobile-filter-count{font-variant-numeric:tabular-nums;font-size:12px;color:#38566f}
+/* 03 Colocar os filtros adjacentes sem colá-los no toque. */
+#jorlan-veiculos-app .j-mobile-filter-options{gap:8px}
+/* 04 Diferenciar filtro ativo também pela borda e pelo preenchimento. */
+#jorlan-veiculos-app .j-mobile-filter-options button[aria-pressed=true]{background:#dceefb;color:#133e63}
+/* 05 Reforçar o foco em todos os controles do painel. */
+#jorlan-veiculos-app .j-mobile-filter-sheet button:focus-visible{outline:2px solid #245b84;outline-offset:2px}
+/* 06 Manter a confirmação confortável junto à borda inferior. */
+#jorlan-veiculos-app .j-mobile-filter-confirm{min-height:48px;font-weight:720}
+/* 07 Evitar que galerias e comparador toquem nas bordas dos cards. */
+#jorlan-veiculos-app .j-compare-pair{gap:12px}
+/* 08 Manter nome de versão sem quebra no meio da palavra. */
+#jorlan-veiculos-app .j-compare-choice h3{overflow-wrap:normal;text-wrap:balance}
+/* 09 Deixar o seletor de versão com alvo tátil de 44 px. */
+#jorlan-veiculos-app .j-compare-switch{min-height:44px}
+/* 10 Separar a ação de comparação do texto de orientação. */
+#jorlan-veiculos-app .j-compare-reading{padding-block:10px;line-height:1.48}
+}
+
+/* Etapa 3 */
+@media(max-width:600px){
+/* 01 Reduzir a altura da apresentação da oferta na proposta. */
+#jorlan-veiculos-app .j-contact-box .jc-vehicle{min-height:56px}
+/* 02 Dar contraste à legenda sem engordar todos os rótulos. */
+#jorlan-veiculos-app .j-contact-box .jc-field{color:#294963;line-height:1.3}
+/* 03 Deixar o campo de mensagem com respiro no topo. */
+#jorlan-veiculos-app .j-contact-box .jc-field textarea{padding-block:9px}
+/* 04 Não deixar opções de pagamento parecerem campos de texto. */
+#jorlan-veiculos-app .j-contact-box .jc-intents button[aria-pressed=true]{background:#e0f0fc;border-color:#4283ad;color:#123d61}
+/* 05 Impedir que o seletor de loja force abertura horizontal. */
+#jorlan-veiculos-app .j-contact-box .jc-field button[role=combobox]{width:100%;min-width:0}
+/* 06 Manter opções longas de loja legíveis em duas linhas. */
+#jorlan-veiculos-app .j-contact-box .jc-store-options li{min-height:44px;white-space:normal;text-align:left}
+/* 07 Relacionar cada dado da revisão ao rótulo correspondente. */
+#jorlan-veiculos-app .j-contact-box .jc-review dt{font-size:12px;font-weight:580;line-height:1.3;color:#49657c}
+/* 08 Destacar o valor do dado, não o nome do campo. */
+#jorlan-veiculos-app .j-contact-box .jc-review dd{font-weight:650;color:#214665}
+/* 09 Deixar Editar dados com o mesmo alvo de Revisar. */
+#jorlan-veiculos-app .j-contact-box .jc-review button{min-height:46px}
+/* 10 Dar contraste e leitura ao editor local de mensagem do WhatsApp. */
+#jorlan-veiculos-app .j-contact-box .jc-whatsapp textarea{font-size:16px;line-height:1.45;color:#234762}
+}
+
+/* Etapa 4 */
+@media(max-width:600px){
+/* 01 Alinhar galeria com o gutter, sem baixar a foto aprovada. */
+#jorlan-veiculos-app .j-onix-photos{margin-inline:var(--page-gutter)}
+/* 02 Tirar do caminho a imagem que não está selecionada durante a troca. */
+#jorlan-veiculos-app .j-photo-slide:not([data-active=true]){visibility:hidden}
+/* 03 Terminar a troca de foto antes da próxima interação. */
+#jorlan-veiculos-app .j-photo-slide{transition-duration:180ms}
+/* 04 Dar à legenda clara contraste constante sem escurecer toda a foto. */
+#jorlan-veiculos-app .j-photo-footer::before{inset:-22px 0 0;background:linear-gradient(0deg,#081b2ce8,#081b2c99 50%,transparent)}
+/* 05 Separar visualmente a pergunta da parte final da galeria. */
+#jorlan-veiculos-app .j-offer-questions{position:relative;isolation:isolate;margin-top:32px;gap:14px}
+/* 06 Manter o título de dúvidas em bloco de leitura próprio. */
+#jorlan-veiculos-app .j-offer-questions h2{max-width:18ch;text-wrap:balance}
+/* 07 Padronizar o corpo do botão do acordeão. */
+#jorlan-veiculos-app .j-faq-item>.j-faq-toggle{padding-block:12px;gap:10px}
+/* 08 Indicar a pergunta aberta sem depender só do sinal de menos. */
+#jorlan-veiculos-app .j-faq-item[data-open=true]{background:#fafdff;border-color:#bed6e8}
+/* 09 Dar ritmo às linhas do depoimento. */
+#jorlan-veiculos-app .j-review-card blockquote{line-height:1.45;text-wrap:pretty}
+/* 10 Dar espaço entre carrossel e perfis sem alterar a animação aprovada. */
+#jorlan-veiculos-app .j-review-profiles{gap:8px}
+}
+
+/* Etapa 5 */
+@media(max-width:600px){
+/* 01 Nivelar o título de lojas com o restante das seções mobile. */
+#jorlan-veiculos-app .j-bh-stores h2{font-size:clamp(30px,8.7vw,36px);line-height:1.09}
+/* 02 Separar o mapa do texto sem aumentar a altura da dobra. */
+#jorlan-veiculos-app .j-bh-stores>header{margin-bottom:17px}
+/* 03 Deixar o subtítulo de localização secundário. */
+#jorlan-veiculos-app .j-bh-stores header p{font-size:15px;line-height:1.42}
+/* 04 Impedir que o nome de cada loja comprima a coluna vizinha. */
+#jorlan-veiculos-app .j-bh-info .j-choice-pill button{min-width:0;min-height:44px;line-height:1.15}
+/* 05 Dar alvo de dedo confortável ao controle do mapa. */
+#jorlan-veiculos-app .j-bh-stores .j-bh-motion{min-width:46px;min-height:46px}
+/* 06 Separar endereço, horário e ações sem alterar os dados. */
+#jorlan-veiculos-app .j-bh-detail address{margin-block:7px 11px}
+/* 07 Manter navegação das lojas acionável mesmo em 320 px. */
+#jorlan-veiculos-app .j-bh-actions{gap:8px;flex-wrap:wrap}
+/* 08 Manter WhatsApp e rota sólidos no toque. */
+#jorlan-veiculos-app .j-bh-actions :is(button,a){min-height:48px}
+/* 09 Deixar Voltar ao topo com a mesma área clicável dos outros links. */
+#jorlan-veiculos-app .j-bh-footer a:has(.j-bh-footer-up){min-height:46px}
+/* 10 Dar destaque de foco sem modificar o mapa isométrico nem seus carrinhos. */
+#jorlan-veiculos-app :is(.j-bh-map,.j-bh-detail,.j-bh-footer) :is(button,a,summary):focus-visible{outline:2px solid #286a9a;outline-offset:2px}
+}

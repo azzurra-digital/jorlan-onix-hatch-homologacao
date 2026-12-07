@@ -1,0 +1,196 @@
+/* Diálogos da landing de veículos */
+.j-contact-box,.jc-gallery {--jc-ink:var(--j-ink);--jc-blue:var(--j-accent);--jc-hint:var(--j-body);--jc-pale:#edf5fc;--jc-edge:#cbd9e4;color:var(--jc-ink);font-family:var(--j-font);}
+html:has(.j-contact-box[open]) {overflow:hidden;}
+.j-contact-box {position:fixed;inset:0;width:min(632px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:0;border-radius:24px;background:white;box-shadow:0 18px 70px #10273c33;}
+.j-contact-box::backdrop {background:rgb(18 40 65 / 46%);}
+
+/* The line uses the original typesetting, including prices and wrapped button labels. */
+@property --jc-quiet {
+  syntax:"<percentage>"; inherits:true; initial-value:0%;
+}
+#jorlan-veiculos-app:has(> .jc-proposal-box[open]:not([data-closing])) { --jc-quiet:100%; }
+#jorlan-veiculos-app [data-jc-skeleton] {
+  -webkit-text-fill-color:color-mix(in srgb,currentColor,transparent var(--jc-quiet))!important;
+  text-decoration:line-through solid color-mix(in srgb,transparent,#9daeba var(--jc-quiet)) .5em!important;
+  text-decoration-skip-ink:none!important; text-shadow:none!important;
+}
+#jorlan-veiculos-app:has(> .jc-proposal-box[open]) > :not(dialog) .j-offer-prices del::after {opacity:0;}
+.jc-proposal-box::backdrop {
+  background:rgb(225 232 240 / 56%);
+  backdrop-filter:saturate(.28) contrast(.84);
+  -webkit-backdrop-filter:saturate(.28) contrast(.84);
+}
+@media(prefers-reduced-motion:no-preference) {
+  #jorlan-veiculos-app {transition:--jc-quiet 200ms ease;}
+  .jc-proposal-box[open]::backdrop {animation:jc-background-in 200ms ease both;}
+  .jc-proposal-box[open][data-closing]::backdrop {animation:jc-background-out 200ms ease both;}
+  .jc-proposal-box[data-closing] {opacity:0;transition:opacity 180ms ease;}
+}
+@keyframes jc-background-in {from {opacity:0;} to {opacity:1;}}
+@keyframes jc-background-out {from {opacity:1;} to {opacity:0;}}
+.jc-wa-inner,.jc-proposal {position:relative;display:grid;gap:24px;padding:clamp(20px,2.5vw,34px);background:#fff;min-width:0;}
+.jc-brand-row {display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.jc-mark {display:block;width:145px;max-width:50%;height:auto;}
+#jorlan-veiculos-app .jc-close {border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;min-height:44px;padding:8px 13px;border-radius:999px;background:#dcecf9;color:var(--jc-ink);font:650 14px/1 var(--j-font);cursor:pointer;}
+.jc-close svg {width:16px;height:16px;stroke-width:2.1;}
+#jorlan-veiculos-app .jc-close:hover {background:#cfe5f7;}
+#jorlan-veiculos-app :is(.jc-heading,.jc-proposal-head) h2 {font:600 clamp(27px,2.5vw,36px)/1.1 var(--j-font);letter-spacing:-.045em;color:inherit;margin:0;}
+#jorlan-veiculos-app .jc-heading p {font-size:16px;line-height:1.5;color:var(--jc-hint);margin:8px 0 0;}
+.jc-vehicle {display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,22px);padding:12px clamp(16px,2vw,24px);border-radius:15px;background:#e8f3fd;color:var(--jc-ink);min-width:0;}
+.jc-vehicle img {display:block;flex:none;width:42%;max-height:94px;object-fit:contain;object-position:right center;}
+.jc-vehicle > div {display:grid;gap:4px;text-align:left;min-width:0;}
+.jc-vehicle strong {font-size:17px;line-height:1.2;font-weight:570;}
+.jc-vehicle span {font-size:clamp(19px,2.1vw,28px);font-weight:730;letter-spacing:-.045em;line-height:1.18;color:var(--jc-blue);}
+.jc-field {position:relative;display:grid;gap:7px;min-width:0;font-size:14px;line-height:1.3;font-weight:600;color:var(--jc-ink);}
+#jorlan-veiculos-app .jc-field :is(input:not([type=hidden]),textarea,button[role=combobox]) {width:100%;min-width:0;min-height:46px;border:1px solid var(--jc-edge);border-radius:11px;background:#fff;color:var(--jc-ink);font:400 16px/1.4 var(--j-font);padding:9px 11px;}
+#jorlan-veiculos-app .jc-field button[role=combobox] {display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer;}
+#jorlan-veiculos-app .jc-field textarea {resize:vertical;min-height:76px;}
+#jorlan-veiculos-app .jc-field :is(input,textarea)::placeholder {color:#546f91;opacity:1;}
+.jc-wa-actions,.jc-proposal-head,.jc-form,.jc-review,.jc-final-message {display:grid;min-width:0;gap:15px;}
+.jc-proposal-head {gap:16px;}
+.jc-form {gap:20px;}
+#jorlan-veiculos-app .jc-primary {display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;width:100%;padding:10px 16px;border:0;border-radius:999px;background:var(--j-blue);color:#fff;font:650 16px/1.25 var(--j-font);text-decoration:none;cursor:pointer;}
+#jorlan-veiculos-app .jc-primary.jc-green {min-height:52px;color:#133f73;background:#91eaa7;font-size:18px;}
+.jc-green img {filter:brightness(0) saturate(100%) invert(20%) sepia(22%) saturate(1170%) hue-rotate(126deg);}
+.jc-primary[aria-disabled=true] {opacity:.55;pointer-events:none;}
+.jc-clock {display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;color:var(--jc-hint);font-size:14px;}
+.jc-back {border:0;background:transparent;color:var(--jc-blue);min-height:36px;padding:4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+
+.jc-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;}
+.jc-intents {border:0;padding:0;margin:0;min-width:0;}
+.jc-intents legend {color:var(--jc-ink);padding:0;margin-bottom:10px;font-size:14px;font-weight:600;}
+.jc-intents > div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+#jorlan-veiculos-app .jc-intents button {display:grid;grid-template-rows:18px 1fr;align-items:center;gap:7px;text-align:left;min-height:64px;padding:10px 12px;border:1px solid #d4dfe8;border-radius:12px;background:#f8fafd;color:var(--jc-ink);cursor:pointer;font:580 13px/1.3 var(--j-font);}
+.jc-intents svg {flex:none;width:17px;height:17px;}
+#jorlan-veiculos-app .jc-intents button[aria-pressed=true] {color:#104d80;border-color:#9fc5df;background:#deeffb;}
+.jc-choice-icons {display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--j-blue);}
+.jc-intents button > span:last-child {align-self:start;}
+.jc-choice-icons i {display:grid;place-items:center;flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px #adc5dd;}
+[aria-pressed=true] > .jc-choice-icons i {background:var(--j-blue);color:white;box-shadow:none;}
+.jc-intents i svg {width:12px;height:12px;stroke-width:2.2;}
+.jc-submit-row {display:flex;align-items:center;gap:15px;}
+.jc-review dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;}
+.jc-review dt,.jc-step {font-size:13px;color:var(--jc-hint);}
+.jc-review dd {margin:3px 0 0;font-weight:600;overflow-wrap:anywhere;}
+.jc-final-message {gap:6px;border-radius:14px;background:var(--jc-pale);padding:14px 16px;}
+.jc-final-message h3 {font-size:15px;}
+.jc-final-message p {white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;}
+.jc-summary {display:grid;align-content:start;gap:7px;padding-top:14px;font-size:14px;}
+.jc-summary span {font-size:13px;}
+.jc-proposal .jc-vehicle img {max-height:84px;}
+.jc-proposal-box.jc-box-lateral,.jc-proposal-box.jc-box-resumo {width:min(800px,calc(100% - 28px));}
+:is(.jc-style-lateral,.jc-style-resumo) {grid-template-columns:minmax(0,.78fr) minmax(0,1.4fr);gap:0;padding:0;}
+:is(.jc-style-lateral,.jc-style-resumo) .jc-proposal-head {padding:30px 20px;align-content:start;background:#dcecf8;}
+:is(.jc-style-lateral,.jc-style-resumo) :is(.jc-form,.jc-review) {padding:58px 24px 25px;}
+:is(.jc-style-lateral,.jc-style-resumo,.jc-style-foto) .jc-close {position:absolute;right:14px;top:12px;z-index:1;}
+:is(.jc-style-lateral,.jc-style-resumo) .jc-mark {max-width:88%;}
+:is(.jc-style-lateral,.jc-style-resumo) .jc-vehicle {gap:8px;padding:12px 0;background:transparent;}
+:is(.jc-style-lateral,.jc-style-resumo) .jc-vehicle img {width:42%;max-height:none;}
+.jc-style-resumo {grid-template-columns:minmax(0,1.4fr) minmax(0,.78fr);}
+.jc-style-resumo .jc-proposal-head {grid-row:1;grid-column:2;background:#ecf3f7;padding-top:60px;}
+.jc-style-resumo :is(.jc-form,.jc-review) {grid-row:1;grid-column:1;padding-top:28px;}
+.jc-style-faixa {padding:0;gap:0;}
+.jc-style-faixa .jc-proposal-head {padding:22px 28px;background:#164671;color:white;}
+.jc-style-faixa .jc-mark {background:#fff;border-radius:6px;padding:4px 7px;}
+.jc-style-faixa .jc-vehicle {background:#e5f0fa;}
+.jc-style-faixa :is(.jc-form,.jc-review) {padding:23px 28px;}
+.jc-style-foto .jc-proposal-head {grid-template-columns:1fr 1fr;align-items:center;min-height:145px;padding:20px;background:#eaf3f8;border-radius:16px;}
+.jc-style-foto .jc-vehicle {grid-column:1 / -1;padding:0;background:transparent;}
+.jc-style-foto .jc-vehicle img {width:48%;max-height:90px;}
+.jc-style-foto .jc-brand-row,.jc-style-foto h2 {grid-column:1 / -1;}
+.jc-style-foto .jc-vehicle strong {font-size:14px;}
+.jc-style-foto .jc-brand-row {align-self:end;}
+.jc-style-foto .jc-mark {max-width:80%;}
+.jc-box-compacta {width:min(700px,calc(100% - 28px));}
+.jc-style-compacta .jc-proposal-head {grid-template-columns:1fr 1fr;align-items:center;gap:8px 17px;}
+.jc-style-compacta .jc-brand-row {grid-column:1 / -1;}
+.jc-style-compacta .jc-vehicle {padding:7px 9px;}
+.jc-style-compacta .jc-form {gap:11px;}
+.jc-style-compacta .jc-fields {grid-template-columns:1.2fr 1fr 1fr;}
+.jc-style-compacta .jc-store-field {grid-column:1 / -1;}
+.jc-style-escolhas .jc-intents {background:#eff5f8;border-radius:15px;padding:12px;}
+.jc-style-escolhas .jc-intents legend {float:left;width:100%;}
+.jc-style-escolhas .jc-intents > div {clear:both;}
+.jc-style-etapas .jc-step {padding:0 0 9px;border-bottom:2px solid #cbddea;font-weight:600;}
+.jc-style-mensagem .jc-message textarea {background:#f1f7fc!important;}
+.jc-style-mensagem .jc-proposal-head {gap:10px;}
+.jc-box-painel {inset:0 0 0 auto;max-height:100dvh;height:100dvh;width:min(455px,100%);margin:0;border-radius:22px 0 0 22px;}
+.jc-style-painel {align-content:start;min-height:100%;padding:24px;}
+
+.jc-style-painel .jc-intents > div {grid-template-columns:1fr;}
+#jorlan-veiculos-app .jc-style-painel .jc-intents button {display:flex;align-items:center;min-height:44px;padding-inline:14px;gap:12px;}
+.jc-style-painel .jc-choice-icons {display:contents;}
+.jc-style-painel .jc-choice-icons i {order:1;margin-left:auto;}
+.jc-gallery {padding:clamp(20px,4vw,65px);min-height:100vh;background:#f0f2f7;}
+.jc-gallery > header {display:flex;align-items:center;gap:clamp(15px,3vw,42px);margin-bottom:clamp(22px,3vw,40px);}
+.jc-gallery h1 {font-size:clamp(25px,3.5vw,52px);letter-spacing:-.045em;}
+.jc-gallery > header a {margin-left:auto;text-decoration:underline!important;font-size:15px;}
+.jc-gallery-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;}
+.jc-gallery-grid > section {position:relative;overflow:hidden;border-radius:17px;background:#fff;}
+.jc-thumb {position:relative;aspect-ratio:1.28;overflow:hidden;background:#dbe5ef;pointer-events:none;}
+.jc-mini {position:absolute;top:50%;left:50%;width:632px;border-radius:24px;overflow:hidden;background:#fff;transform:translate(-50%,-50%) scale(var(--mini-scale,.29));box-shadow:0 14px 44px #1b355925;}
+.jc-mini.jc-box-lateral,.jc-mini.jc-box-resumo {width:800px;}
+.jc-mini.jc-box-compacta {width:700px;}
+.jc-mini.jc-box-painel {bottom:auto;max-height:none;width:455px;height:auto;min-height:660px;left:auto;right:4%;top:50%;border-radius:22px 0 0 22px;transform:translateY(-50%) scale(var(--mini-scale,.29));transform-origin:right center;}
+.jc-gallery-grid > section > button {display:flex;align-items:center;gap:8px;width:100%;min-height:50px;padding:10px 14px;background:#fff;border:0;color:var(--jc-ink);text-align:left;cursor:pointer;}
+.jc-gallery-grid > section > button::after {content:"";position:absolute;inset:0;}
+.jc-gallery-grid > section > button small {color:var(--jc-hint);font-size:13px;}
+.jc-gallery-grid > section > button svg {margin-left:auto;}
+@media(max-width:650px) {
+  .j-contact-box {max-height:calc(100dvh - 18px);width:calc(100% - 18px);border-radius:20px;}
+  .jc-box-painel {max-height:100dvh;width:min(455px,100%);border-radius:18px 0 0 18px;}
+  .j-contact-box :is(.jc-style-lateral,.jc-style-resumo) {grid-template-columns:1fr;}
+  .j-contact-box :is(.jc-style-lateral,.jc-style-resumo) .jc-proposal-head,.j-contact-box :is(.jc-style-lateral,.jc-style-resumo) :is(.jc-review,.jc-form) {grid-column:auto;grid-row:auto;padding:18px;}
+  .j-contact-box :is(.jc-style-lateral,.jc-style-resumo) .jc-vehicle {flex-direction:row;align-items:center;padding:0;}
+  .j-contact-box :is(.jc-style-lateral,.jc-style-resumo) .jc-vehicle img {width:32%;}
+  .j-contact-box .jc-style-compacta .jc-fields {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .j-contact-box .jc-style-compacta .jc-store-field {grid-column:auto;}
+  .jc-gallery > header {flex-wrap:wrap;}
+  .jc-gallery > header .jc-mark {width:110px;}
+}
+@media(max-width:440px) {
+
+
+  .j-contact-box .jc-form,.j-contact-box .jc-proposal {gap:19px;}
+  .j-contact-box .jc-review dl,.j-contact-box .jc-fields,.j-contact-box .jc-style-compacta .jc-fields {grid-template-columns:1fr;}
+  .j-contact-box .jc-field input,.j-contact-box .jc-field select {min-height:44px;}
+  .jc-gallery-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+  .jc-gallery-grid > section > button {padding:8px;gap:4px;font-size:13px!important;}
+}
+
+@media(min-width:1450px) {.jc-gallery-grid {grid-template-columns:repeat(5,minmax(0,1fr));}}
+
+.jc-field small {font:450 13px/1.3 var(--j-font);color:var(--jc-hint);}
+.jc-store-field {align-self:start;align-content:start;}
+.jc-store-field > label {cursor:pointer;}
+.jc-store-field [role=combobox] svg {width:16px;height:16px;flex:none;color:var(--jc-blue);}
+.jc-store-field [aria-expanded=true] svg {transform:rotate(180deg);}
+.jc-store-options:not([hidden]) {display:block;}
+.jc-store-options {position:absolute;z-index:4;inset:calc(100% + 5px) 0 auto;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:5px;list-style:none;background:#fff;box-shadow:0 8px 30px #173c6926,0 0 0 1px #d6e4f0;border-radius:13px;}
+.jc-store-options[data-up=true] {inset:auto 0 calc(100% - 16px);}
+.jc-store-options li {display:flex;align-items:center;justify-content:space-between;gap:7px;padding:9px 10px;min-height:40px;border-radius:9px;color:var(--jc-ink);font:500 14px/1.35 var(--j-font);cursor:pointer;}
+.jc-store-options li[data-active=true] {background:#e8f2fb;}
+.jc-store-options li[aria-selected=true] {font-weight:700;}
+.jc-store-options li svg {width:15px;height:15px;}
+#jorlan-veiculos-app .jc-field [aria-invalid=true] {border-color:#3a79b3;background:#f5faff;}
+.jc-toast {
+  --jc-toast-gap:clamp(12px,2vw,28px);
+  position:fixed;inset:auto max(var(--jc-toast-gap),env(safe-area-inset-right)) calc(max(var(--jc-toast-gap),env(safe-area-inset-bottom)) + var(--jc-covered,0px)) auto;
+  z-index:2;margin:0;width:max-content;max-width:min(360px,calc(100% - 2 * var(--jc-toast-gap)));
+  display:flex;align-items:center;gap:12px;padding:11px 18px 11px 11px;border:1px solid #d5e6f4;border-radius:22px 22px 7px 22px;
+  background:#fff;color:var(--j-ink);box-shadow:0 6px 26px #15395629;font:600 15px/1.4 var(--j-font);pointer-events:none;
+}
+.jc-toast[hidden] {display:none;}
+.jc-toast::backdrop {background:transparent;pointer-events:none;}
+.jc-toast-icon {display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:50%;background:#dfedfb;color:#07549d;}
+.jc-toast-icon svg {width:21px;height:21px;}
+@media(prefers-reduced-motion:no-preference) {
+  .jc-toast {animation:jc-notice-in 230ms cubic-bezier(.2,.75,.25,1) both;}
+  .jc-store-options:not([hidden]) {animation:jc-options-in 150ms ease-out both;}
+  .jc-store-field [role=combobox] svg {transition:transform 150ms ease-out;}
+}
+@keyframes jc-notice-in {from {opacity:0;transform:translateY(14px);} to {opacity:1;transform:translateY(0);}}
+@keyframes jc-options-in {from {opacity:0;} to {opacity:1;}}
+@media(max-width:375px) {
+  #jorlan-veiculos-app .j-contact-box .jc-intents button {padding:8px;font-size:12px;}
+}

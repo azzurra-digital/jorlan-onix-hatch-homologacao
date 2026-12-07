@@ -1,0 +1,14 @@
+{
+  "gerais": [
+    "Comprei meu {modelo}!", "Hoje eu saio de {modelo}!", "Meu primeiro passeio de {modelo}!", "Finalmente, a chave do meu {modelo}!", "Agora tem {modelo} na garagem!", "Já sei onde vou de {modelo}!",
+    "Partiu pra casa de {modelo}!", "Agora posso chamar de meu {modelo}!", "A primeira volta é por BH!", "Vou de {modelo} no fim de semana!", "Era esse o {modelo} que eu queria!", "Já escolhi a playlist do meu {modelo}!",
+    "O próximo passeio é de {modelo}!", "Olha meu {modelo} saindo da Jorlan!", "Peguei a chave do meu {modelo}!", "Meu {modelo} vai conhecer BH!", "A garagem ganhou um {modelo}!", "Hoje eu volto dirigindo!",
+    "Hoje eu pego a estrada de {modelo}!", "Vou estrear meu {modelo} hoje!", "Chegou a hora da primeira volta!", "Meu {modelo} já tem vaga em casa!", "Essa chave é do meu {modelo}!", "A próxima parada é a minha garagem!",
+    "É de {modelo} que eu vou!", "Que vontade de dar mais uma volta!", "Já pensei no primeiro destino!", "Abre a garagem pro meu {modelo}!", "Hoje o volante é meu!", "Vou buscar a família de {modelo}!"
+  ],
+  "campanha": [
+    "Escolhi o {versao}!", "Meu novo carro é o {versao}!", "Vou de {versao}!", "Saí de {versao}!",
+    "Escolhi meu {modelo} com câmbio {cambio}!", "Meu {modelo} tem {equipamento}!", "Queria {equipamento}. Encontrei no meu {modelo}!",
+    "Escolhi o plano em {prazo}!", "Encontrei meu {modelo} com {taxa}!", "Consegui {economia} de desconto no meu {modelo}!"
+  ]
+}

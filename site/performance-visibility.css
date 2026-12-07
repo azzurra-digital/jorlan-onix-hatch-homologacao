@@ -1,0 +1,7 @@
+[data-j-motion-off] :is(.j-portrait-wing .j-review-avatar,.j-bh-pin-label,.j-bh-wave),
+[data-j-motion-off] .j-onix-vehicle::after,
+[data-j-motion-off] .j-bh-radar::after,
+[data-j-motion-off] .j-race-days::before,
+.j-offer-tag[data-j-motion-off]::after {
+  animation-play-state:paused !important;
+}

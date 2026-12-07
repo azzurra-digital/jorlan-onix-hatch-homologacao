@@ -1,0 +1,42 @@
+/* Timings only. Final geometry, colors and typography are inherited unchanged. */
+@media (prefers-reduced-motion:no-preference) {
+ #jorlan-veiculos-app {--j-motion-in:cubic-bezier(.2,.72,.26,1);--j-motion-out:cubic-bezier(.42,0,.72,.7)}
+ #jorlan-veiculos-app #inicio .j-hero-promo-visible {transition:opacity 185ms var(--j-motion-in)}
+ #jorlan-veiculos-app #inicio .j-hero-promo-visible[data-fading=true] {opacity:.32;transition:opacity 125ms var(--j-motion-out)}
+ #jorlan-veiculos-app .j-mobile-filter-dock {transition:transform 260ms var(--j-motion-out),opacity 230ms ease-in,visibility 0s 260ms}
+ #jorlan-veiculos-app .j-mobile-filter-dock[data-visible=true] {transition:transform 310ms var(--j-motion-in),opacity 240ms ease-out,visibility 0s}
+ #jorlan-veiculos-app .j-mobile-filter-sheet[open]:not([data-closing]) {animation-duration:295ms;animation-timing-function:var(--j-motion-in)}
+ #jorlan-veiculos-app .j-faq-fold {transition:grid-template-rows 265ms var(--j-motion-in),opacity 220ms ease,visibility 0s 265ms}
+ #jorlan-veiculos-app [data-open=true] > .j-faq-fold {transition-delay:0s}
+ #jorlan-veiculos-app .j-photo-slide {transition:opacity 290ms var(--j-motion-in),visibility 0s 290ms}
+ #jorlan-veiculos-app .j-photo-slide[data-active=true] {visibility:visible;transition-delay:0s}
+ #jorlan-veiculos-app .j-photo-slide[data-motion-previous]:not([data-active=true]) {opacity:1;visibility:visible;transition:none;z-index:0}
+ #jorlan-veiculos-app .j-photo-slide:not([data-motion-previous]):not([data-active=true]) {visibility:hidden}
+ #jorlan-veiculos-app .j-photo-slide[data-active=true] {z-index:1}
+ #jorlan-veiculos-app .j-compare-car-stage img {animation-duration:285ms;animation-timing-function:var(--j-motion-in)}
+ #jorlan-veiculos-app :is(.jc-proposal-box,.jc-whatsapp)[open]:not([data-closing]) {animation:j-mobile-present 245ms var(--j-motion-in) both}
+ #jorlan-veiculos-app :is(.jc-proposal-box,.jc-whatsapp)[open][data-closing] {animation:j-mobile-dismiss 190ms var(--j-motion-out) both}
+ #jorlan-veiculos-app .jc-whatsapp[open]::backdrop {animation:j-mobile-fade-veil 210ms ease-out both}
+ #jorlan-veiculos-app .jc-whatsapp[open][data-closing]::backdrop {animation:j-mobile-fade-veil 190ms ease-in reverse both}
+ #jorlan-veiculos-app :is(.j-privacy,.j-offer-regulation) {
+   opacity:0;translate:0 10px;
+   transition:opacity 210ms ease,translate 225ms var(--j-motion-in),display 225ms allow-discrete,overlay 225ms allow-discrete;
+ }
+ #jorlan-veiculos-app :is(.j-privacy,.j-offer-regulation)[open] {opacity:1;translate:none}
+ @starting-style {#jorlan-veiculos-app :is(.j-privacy,.j-offer-regulation)[open] {opacity:0;translate:0 10px}}
+ #jorlan-veiculos-app :is(.j-privacy,.j-offer-regulation)::backdrop {
+   opacity:0;transition:opacity 215ms ease,display 225ms allow-discrete,overlay 225ms allow-discrete;
+ }
+ #jorlan-veiculos-app :is(.j-privacy,.j-offer-regulation)[open]::backdrop {opacity:1}
+ @starting-style {#jorlan-veiculos-app :is(.j-privacy,.j-offer-regulation)[open]::backdrop {opacity:0}}
+ @supports (interpolate-size: allow-keywords) {
+   #jorlan-veiculos-app .j-mobile-finance-details::details-content {
+     interpolate-size:allow-keywords;block-size:0;overflow:clip;opacity:.55;
+     transition:block-size 240ms var(--j-motion-in),opacity 190ms ease,content-visibility 235ms allow-discrete;
+   }
+   #jorlan-veiculos-app .j-mobile-finance-details[open]::details-content {block-size:auto;opacity:1;overflow:visible}
+ }
+}
+@keyframes j-mobile-present {from {opacity:0;translate:0 12px}to{opacity:1;translate:none}}
+@keyframes j-mobile-dismiss {from {opacity:1;translate:none}to{opacity:0;translate:0 9px}}
+@keyframes j-mobile-fade-veil {from {opacity:0}to{opacity:1}}

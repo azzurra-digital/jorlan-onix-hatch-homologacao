@@ -1,0 +1,161 @@
+/* Rodada 1: revisão mobile isolada */
+@media (max-width:600px) {
+/* 01 • Vitrine, filtros e comparador */
+/* Separar hierarquia do título da vitrine */
+#jorlan-veiculos-app #titulo-lista-ofertas {font-size:clamp(28px,8.4vw,34px);line-height:1.12;letter-spacing:-.045em;font-weight:680}
+/* Deixar o texto de apoio menos pesado */
+#jorlan-veiculos-app .j-offer-list-heading p {font-size:14px;line-height:1.5;font-weight:450}
+/* Diminuir espaço ocioso acima dos cards */
+#jorlan-veiculos-app .j-offer-list-heading {padding-bottom:22px;gap:8px}
+/* Unificar o respiro interno dos cards */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-entrance .j-offer-sample {padding:16px 16px 14px;scroll-margin-top:88px}
+/* Dar pesos consistentes ao nome das versões */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-head h3 {font-size:clamp(19px,5.35vw,22px);font-weight:680;line-height:1.2;letter-spacing:-.026em;text-wrap:pretty}
+/* Reservar 44 px para abrir o regulamento */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-info {width:44px;height:44px;display:grid;place-items:center;align-self:center}
+/* Dar maior largura útil à coluna do preço */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-prices:has(> .j-mobile-campaign) {grid-template-columns:minmax(0,1fr) minmax(0,37%);column-gap:8px}
+/* Padronizar escala dos preços */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-prices > strong {font-size:clamp(24px,10.2cqi,36px);line-height:1.08;font-weight:750;letter-spacing:-.048em}
+/* Evitar separar R$ do número */
+#jorlan-veiculos-app .j-gallery .j-offer-amount {white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Manter moeda, número e /mês alinhados */
+#jorlan-veiculos-app .j-gallery .j-offer-prices > strong {display:flex;align-items:baseline;gap:3px;min-width:0}
+/* Dar peso secundário ao /mês sem quebra */
+#jorlan-veiculos-app .j-gallery .j-offer-prices > strong small {font-size:clamp(11px,3.4cqi,13px);white-space:nowrap;margin-left:0;font-weight:650}
+/* Uniformizar preço anterior e rótulos */
+#jorlan-veiculos-app .j-gallery .j-offer-prices > :is(del,.j-price-label,.j-offer-entry) {font-size:12px;line-height:1.42;font-weight:480}
+/* Diferenciar desconto do preço principal */
+#jorlan-veiculos-app .j-gallery .j-offer-saving {font-size:13px;line-height:1.35;font-weight:620}
+/* Manter o selo compacto sem tapar o preço */
+#jorlan-veiculos-app #ofertas .j-gallery .j-mobile-campaign {font-size:clamp(10px,3.65cqi,12px);line-height:1.2;padding:4px 6px;max-width:100%;justify-self:end}
+/* Evitar card em branco enquanto a animação carrega */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-sample[data-intro=waiting] .j-offer-car>img {opacity:1}
+/* Reduzir o vazio em torno da foto sem encolher o carro */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-car {margin-block:12px 13px}
+/* Dar a mesma densidade à faixa de benefícios */
+#jorlan-veiculos-app #ofertas .j-gallery .j-benefit-strip {font-size:clamp(11px,3.3vw,13px);line-height:1.25;padding:6px 8px}
+/* Tornar a descrição fácil de ler sem disputar atenção */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-insight {font-size:13px;line-height:1.48;font-weight:430;max-width:42ch;margin-top:8px}
+/* Separar o WhatsApp das duas ações secundárias */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions {gap:7px;padding-top:12px}
+/* Dar altura de toque consistente a filtros */
+#jorlan-veiculos-app .j-mobile-filter-options button {min-height:44px;font-size:13px;font-weight:620}
+/* Evitar que o seletor de filtros espremido corte conteúdo */
+#jorlan-veiculos-app .j-mobile-filter-sheet[open] {max-height:calc(100dvh - 18px);overflow-y:auto;overscroll-behavior:contain}
+/* Deixar visualmente claro o filtro selecionado */
+#jorlan-veiculos-app .j-mobile-filter-options button[aria-pressed=true] {box-shadow:inset 0 0 0 1px #2b6799;font-weight:720}
+/* Compactar o título do comparador no celular */
+#jorlan-veiculos-app .j-compare-head h2 {font-size:clamp(27px,8vw,32px);line-height:1.13;font-weight:680}
+/* Ajustar escala de títulos dos dois lados do comparador */
+#jorlan-veiculos-app .j-compare-choice h3 {font-size:clamp(15px,4.5vw,18px);line-height:1.22;overflow-wrap:anywhere}
+/* Deixar preço comparado numa linha */
+#jorlan-veiculos-app .j-compare-price strong {white-space:nowrap;font-variant-numeric:tabular-nums;font-size:clamp(19px,5.7vw,26px)}
+/* Dar respiro aos botões de comparação */
+#jorlan-veiculos-app .j-compare-topics button {min-height:44px;font-size:12px;line-height:1.2;padding-inline:9px}
+/* 02 • Primeira dobra, navegação e descoberta */
+/* Equilibrar escala do título de abertura */
+#jorlan-veiculos-app #inicio .j-hero-promo-frame .j-hero-promo-main {font-size:clamp(28px,8.3vw,36px);line-height:1.07;font-weight:730}
+/* Reduzir quebras da chamada de preço na abertura */
+#jorlan-veiculos-app #inicio .j-hero-promo-frame .j-hero-promo-price {font-size:clamp(31px,9.7vw,40px);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Ajustar peso e largura do apoio do topo */
+#jorlan-veiculos-app #inicio .j-hero-promo-frame .j-hero-promo-note {font-size:14px;line-height:1.45;font-weight:500;text-wrap:pretty}
+/* Organizar o espaço entre título e chamada */
+#jorlan-veiculos-app #inicio .j-hero-promo-frame {gap:7px}
+/* Padronizar a área de toque dos CTAs da primeira dobra */
+#jorlan-veiculos-app #inicio .j-local-intro .j-actions .j-button {min-height:44px}
+/* Melhorar legibilidade do nome da cor */
+#jorlan-veiculos-app #inicio .j-palette strong {font-size:13px;font-weight:700;line-height:1.15}
+/* Aumentar contraste do foco nas cores */
+#jorlan-veiculos-app #inicio .j-palette label:focus-within {outline:2px solid #1c5685;outline-offset:2px}
+/* Dar peso consistente aos links da navegação */
+#jorlan-veiculos-app .j-nav-pill .j-links a {font-size:15px;font-weight:620;min-height:44px}
+/* Evitar que o menu extrapole a tela em altura */
+#jorlan-veiculos-app .j-nav-pill .j-links {max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain}
+/* Dar margem ao chegar pela navegação fixa */
+#jorlan-veiculos-app :is(#galeria-onix,#quem-ja-comprou,#lojas,#comparador) {scroll-margin-top:84px}
+/* Separar a galeria do bloco anterior */
+#jorlan-veiculos-app .j-onix-photos {margin-top:clamp(24px,8vw,36px)}
+/* Reduzir o tamanho visual da legenda de fotos */
+#jorlan-veiculos-app .j-photo-caption strong {font-size:17px;line-height:1.2;font-weight:650}
+/* Manter controles da galeria confortáveis para o dedo */
+#jorlan-veiculos-app .j-photo-pagination button {min-width:44px;min-height:44px}
+/* Dar contraste constante ao contador da galeria */
+#jorlan-veiculos-app .j-photo-count {color:#fff;font-variant-numeric:tabular-nums;font-weight:700}
+/* Alinhar tamanho do título das perguntas com o restante */
+#jorlan-veiculos-app .j-offer-questions h2 {font-size:clamp(26px,7.8vw,31px);line-height:1.13;font-weight:680}
+/* Padronizar leitura em perguntas e respostas */
+#jorlan-veiculos-app .j-faq-toggle {min-height:48px;font-size:15px;line-height:1.35}
+/* Dar respiro de leitura à resposta do acordeão */
+#jorlan-veiculos-app .j-faq-fold p {font-size:14px;line-height:1.53;margin-bottom:10px}
+/* Alinhar hierarquia do título de depoimentos */
+#jorlan-veiculos-app .j-reviews h2 {font-size:clamp(27px,7.9vw,32px);line-height:1.13;font-weight:680}
+/* Separar texto de depoimentos e controle de reprodução */
+#jorlan-veiculos-app .j-review-controls {gap:8px;margin-top:14px}
+/* Padronizar caixas clicáveis no controle de depoimentos */
+#jorlan-veiculos-app .j-review-controls button {min-height:44px;min-width:44px}
+/* Tirar peso excessivo do título da loja */
+#jorlan-veiculos-app .j-bh-detail h3 {font-size:22px;line-height:1.16;margin-bottom:5px}
+/* Dar consistência ao endereço e aos rótulos da loja */
+#jorlan-veiculos-app .j-bh-detail address {font-size:14px;line-height:1.5}
+/* Dar respiro clicável à explicação de localização */
+#jorlan-veiculos-app .j-bh-location summary {display:flex;align-items:center;min-height:44px}
+/* Dar área de toque aos links do rodapé */
+#jorlan-veiculos-app .j-bh-footer nav :is(a,button) {min-height:44px;display:inline-flex;align-items:center;font-size:14px}
+/* 03 • WhatsApp, proposta e regulamento */
+/* Usar a altura visível na presença do teclado */
+#jorlan-veiculos-app .j-contact-box[open] {max-height:min(90dvh,calc(100dvh - 20px));overflow-y:auto;overscroll-behavior:contain}
+/* Dar espaço inferior para teclado e rolagem */
+#jorlan-veiculos-app .j-contact-box {scroll-padding-top:14px;scroll-padding-bottom:36px}
+/* Uniformizar os recuos dos painéis de contato */
+#jorlan-veiculos-app .j-contact-box :is(.jc-wa-inner,.jc-proposal) {padding:16px;gap:14px}
+/* Reduzir a altura consumida pela marca e pelo botão Fechar */
+#jorlan-veiculos-app .j-contact-box .jc-brand-row {gap:8px;min-height:44px}
+/* Garantir 44 px para fechar sem erro de toque */
+#jorlan-veiculos-app .j-contact-box .jc-close {min-height:44px;min-width:44px}
+/* Dar níveis iguais aos títulos de WhatsApp e proposta */
+#jorlan-veiculos-app .j-contact-box :is(.jc-heading,.jc-proposal-head) h2 {font-size:clamp(22px,6.2vw,25px);font-weight:700;line-height:1.16;letter-spacing:-.035em}
+/* Diminuir a ênfase da descrição de WhatsApp */
+#jorlan-veiculos-app .j-contact-box .jc-heading p {font-size:14px;font-weight:430;line-height:1.5;margin-top:5px}
+/* Reduzir o espaço entre marca, título e oferta */
+#jorlan-veiculos-app .j-contact-box .jc-proposal-head {gap:10px}
+/* Deixar o resumo do veículo menor e legível */
+#jorlan-veiculos-app .j-contact-box .jc-vehicle {min-height:60px;padding:8px 11px;gap:6px}
+/* Ampliar a altura dos inputs sem ampliar a tipografia */
+#jorlan-veiculos-app .j-contact-box .jc-field :is(input:not([type=hidden]),textarea,button[role=combobox]) {min-height:46px;font-size:16px;padding-inline:11px}
+/* Deixar os rótulos dos campos coerentes */
+#jorlan-veiculos-app .j-contact-box .jc-field {font-size:13px;font-weight:650;gap:5px}
+/* Uniformizar o ritmo vertical dos dados de contato */
+#jorlan-veiculos-app .j-contact-box .jc-fields {gap:11px}
+/* Separar o formulário da área de escolhas */
+#jorlan-veiculos-app .j-contact-box .jc-form {gap:14px}
+/* Evitar que mensagem opcional tome metade do formulário */
+#jorlan-veiculos-app .j-contact-box .jc-field textarea {min-height:64px;max-height:180px}
+/* Aumentar contraste do campo em edição */
+#jorlan-veiculos-app .j-contact-box .jc-field :is(input,textarea,button[role=combobox]):focus-visible {outline:2px solid #3574a8;outline-offset:1px}
+/* Deixar o grupo de pagamento com alinhamento previsível */
+#jorlan-veiculos-app .j-contact-box .jc-intents > div {gap:6px;align-items:stretch}
+/* Fazer os botões de pagamento caberem em três colunas */
+#jorlan-veiculos-app .j-contact-box .jc-intents button {font-size:12px;padding:7px;min-height:60px;line-height:1.23}
+/* Deixar o botão Revisar fácil de achar e tocar */
+#jorlan-veiculos-app .j-contact-box .jc-submit-row .jc-primary {width:100%;min-height:46px;justify-content:center}
+/* Quebrar textos longos da revisão sem cortar dados */
+#jorlan-veiculos-app .j-contact-box .jc-review :is(dd,p) {overflow-wrap:anywhere;line-height:1.4;font-size:14px}
+/* Harmonizar a janela de regulamento com os formulários */
+#jorlan-veiculos-app .j-offer-regulation[open] {width:min(440px,calc(100vw - 24px));max-height:85dvh;overscroll-behavior:contain}
+/* Dar legibilidade ao texto integral das condições */
+#jorlan-veiculos-app .j-offer-regulation .j-regulation-text {font-size:14px;line-height:1.55}
+/* Separar resumo comercial do texto legal */
+#jorlan-veiculos-app .j-offer-regulation .j-regulation-summary {padding:11px 12px;border-radius:10px;margin-block:12px}
+}
+
+/* Reteste visual no Android: nem a foto nem as ações somem durante a rolagem. */
+@media(max-width:600px) {
+  #jorlan-veiculos-app #ofertas .j-gallery .j-offer-sample[data-intro] .j-offer-car > img {opacity:1}
+  #jorlan-veiculos-app #ofertas .j-gallery .j-offer-sample[data-intro] .j-offer-car-layers {display:none}
+  #jorlan-veiculos-app #ofertas .j-gallery .j-offer-sample[data-intro] .j-offer-actions {opacity:1;visibility:visible}
+  #jorlan-veiculos-app #ofertas .j-gallery .j-offer-sample[data-intro=playing] .j-offer-car > img {animation:j-audit-card-reveal 220ms ease-out both}
+  #jorlan-veiculos-app #titulo-lista-ofertas {scroll-margin-top:max(84px,var(--nav-clearance,84px))}
+}
+@media(prefers-reduced-motion:reduce){#jorlan-veiculos-app #ofertas .j-gallery .j-offer-sample[data-intro=playing] .j-offer-car > img {animation:none}}
+@keyframes j-audit-card-reveal {from {transform:translateX(8px)} to {transform:translateX(0)}}

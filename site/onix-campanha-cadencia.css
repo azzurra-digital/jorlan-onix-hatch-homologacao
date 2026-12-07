@@ -1,0 +1,6 @@
+/* Approved coupon colors; price and all other offer seals are untouched. */
+#jorlan-veiculos-app .j-offer-coupon[data-champagne] {
+ background:linear-gradient(to right,#efd79f var(--split),#0053a0 var(--split));color:#174877;
+}
+#jorlan-veiculos-app .j-mobile-campaign[aria-label="Aqui dá negócio"] {background:#efd79f;color:#174877}
+#jorlan-veiculos-app #ofertas .j-gallery .j-digit-window .j-digit-roll {animation-duration:72ms}

@@ -1,0 +1,2 @@
+/* Move the silver band's painted edge down, preserving its slope and the hero grid. */
+#jorlan-veiculos-app #inicio.j-hero:has(.j-onix-vehicle):has(.j-countdown) .j-onix-vehicle::before {top:calc(3% + 14px)}

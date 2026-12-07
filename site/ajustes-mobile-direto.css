@@ -1,0 +1,152 @@
+/* Onix BH. Only the named mobile surfaces. Pinch zoom remains accessible. */
+#jorlan-veiculos-app {touch-action:manipulation}
+
+/* Pill stays in place; only its dropdown moves. */
+#jorlan-veiculos-app .j-nav-pill #links-secoes {
+ display:flex;flex-direction:column;align-items:stretch;gap:0;
+ padding:8px;border:1px solid #cfdeea;border-radius:18px;
+ max-height:calc(100dvh - 94px - env(safe-area-inset-bottom,0px));
+ overflow:auto;visibility:hidden;pointer-events:none;
+ transform:translateY(-22px);clip-path:inset(22px -26px -35px -26px);
+ transition:transform .25s cubic-bezier(.4,0,.6,1),clip-path .25s cubic-bezier(.4,0,.6,1),visibility 0s linear .25s;
+}
+#jorlan-veiculos-app .j-nav-pill #links-secoes.is-open {
+ visibility:visible;pointer-events:auto;transform:translateY(0);clip-path:inset(0 -26px -35px -26px);
+ transition:transform .29s cubic-bezier(.2,.75,.25,1),clip-path .29s cubic-bezier(.2,.75,.25,1),visibility 0s;
+}
+/* Keep keyboard focus on the color chip, not on the touch-sized label. */
+#jorlan-veiculos-app #inicio .j-onix-vehicle .j-palette {padding-inline:16px 3px;column-gap:3px}
+#jorlan-veiculos-app #inicio .j-onix-vehicle .j-color-label {padding-inline:0 4px}
+#jorlan-veiculos-app #inicio .j-onix-vehicle .j-color-label b {font-size:clamp(11px,3.25vw,14px);line-height:1.15;overflow-wrap:anywhere}
+#jorlan-veiculos-app #inicio .j-onix-vehicle .j-color-label small {font-size:clamp(9px,2.65vw,11px)}
+#jorlan-veiculos-app #inicio .j-onix-vehicle .j-swatch {width:clamp(26px,7.5vw,41px);outline:0;box-shadow:none}
+#jorlan-veiculos-app #inicio .j-onix-vehicle .j-swatch input:checked + span {outline:0;box-shadow:0 0 0 1px #fff,0 0 0 2px #245781}
+#jorlan-veiculos-app #inicio .j-onix-vehicle .j-swatch input:focus-visible + span {outline:2px solid #245781;outline-offset:3px}
+
+/* One continuous image behind the headline and price; no opaque footer. */
+#jorlan-veiculos-app:has(#inicio .j-onix-vehicle) #ofertas.j-offer-stage .j-offer-bridge .j-offer-section-head {
+ grid-template-rows:auto minmax(clamp(170px,51vw,267px),1fr) auto;position:relative;isolation:isolate;
+ background:#182b3d;
+}
+#jorlan-veiculos-app:has(#inicio .j-onix-vehicle) #ofertas.j-offer-stage .j-offer-bridge .j-offer-section-head::before {
+ position:absolute;inset:0;grid-area:auto;aspect-ratio:auto;height:100%;z-index:-2;
+ background-image:linear-gradient(180deg,#101f31cf 0%,#11243824 37%,transparent 61%,#112031c9 100%),url("assets/onix-hatch/onix-na-cidade.avif");
+ background-size:cover,cover;background-position:center,center 66%;
+}
+#jorlan-veiculos-app:has(#inicio .j-onix-vehicle) #ofertas.j-offer-stage .j-offer-bridge .j-offer-section-head::after {
+ content:none;
+}
+#jorlan-veiculos-app:has(#inicio .j-onix-vehicle) #ofertas .j-offer-bridge .j-offer-section-head .j-offer-heading-copy {
+ grid-area:1/1; padding:16px 18px 0;position:relative;color:white;
+}
+#jorlan-veiculos-app:has(#inicio .j-onix-vehicle) #ofertas .j-offer-bridge .j-offer-section-head .j-offer-price-block {
+ grid-area:3/1;padding:8px 18px 23px;position:relative;background:none;color:white;text-shadow:0 1px 8px #0a1628;
+}
+
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions.j-actions-mobile-direct {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions.j-actions-mobile-direct > .j-button.j-green {
+ grid-column:auto;min-width:0;min-height:46px;padding:6px 4px;gap:4px;font-size:clamp(11px,3.3vw,14px);white-space:nowrap
+}
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions.j-actions-mobile-direct > .j-button.j-green::before {flex:none;width:16px;height:16px}
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions.j-actions-mobile-direct .j-offer-proposal {min-height:46px}
+#jorlan-veiculos-app #ofertas .j-digit-window .j-digit-roll {animation-duration:60ms;animation-timing-function:cubic-bezier(.22,.55,.4,1)}
+
+#jorlan-veiculos-app #comparador .j-compare-choice {position:relative;padding-block-end:62px}
+#jorlan-veiculos-app #comparador .j-compare-choice header {padding-top:34px;gap:0}
+#jorlan-veiculos-app #comparador .j-compare-choice header h3 {min-height:0;align-content:start}
+#jorlan-veiculos-app #comparador .j-compare-choice footer {min-height:0}
+#jorlan-veiculos-app #comparador .j-compare-choice footer .j-compare-deal {
+ position:absolute;top:4px;right:7px;margin:0;min-height:38px;min-width:44px;
+ white-space:nowrap;justify-content:center;gap:3px;padding:4px 7px;
+ font-size:clamp(10px,2.9vw,12px);line-height:1.15;border-radius:999px;
+}
+#jorlan-veiculos-app #comparador .j-compare-choice .j-compare-deal svg {width:12px;height:12px}
+#jorlan-veiculos-app #comparador .j-compare-choice header .j-compare-switch {
+ position:absolute;left:11px;bottom:10px;right:auto;margin:0;width:auto;max-width:calc(100% - 22px);
+ display:inline-flex;align-items:center;justify-content:space-between;gap:5px;
+ min-height:44px;padding:7px 10px;border:1px solid #aac9dd;border-radius:999px;
+ background:#fcfdff;color:#235478;font-size:clamp(10.5px,3.25vw,13px);white-space:nowrap;
+}
+#jorlan-veiculos-app #comparador .j-compare-switch svg {width:12px;height:12px;flex:none}
+#jorlan-veiculos-app .j-vehicle-picker[open] {
+ animation:none;position:fixed;inset:auto 0 0!important;width:100%;max-width:none;
+ max-height:min(78dvh,600px);margin:0;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)
+}
+#jorlan-veiculos-app .j-vehicle-picker ul {min-height:0;overflow:auto}
+
+#jorlan-veiculos-app #comparador .j-plan-control {
+ position:relative;border-radius:999px;padding:4px;touch-action:pan-y pinch-zoom
+}
+#jorlan-veiculos-app #comparador .j-plan-control::before {
+ content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);
+ border-radius:999px;background:#195784;transition:transform .25s cubic-bezier(.22,.65,.25,1);
+}
+#jorlan-veiculos-app #comparador .j-plan-control[data-end=true]::before {transform:translateX(100%)}
+#jorlan-veiculos-app #comparador .j-plan-control button[aria-pressed=true] {background:transparent;border-radius:999px}
+#jorlan-veiculos-app #comparador .j-plan-control .j-plan-range {display:none}
+
+#jorlan-veiculos-app :is(#comparador .j-topic-rail,#quem-ja-comprou .j-review-topics .j-choice-pill) {
+ display:flex;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;
+ padding:4px;border:1px solid #b4cedf;border-radius:999px;background:#eaf3f9;
+ scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:none;
+}
+#jorlan-veiculos-app :is(#comparador .j-topic-rail,#quem-ja-comprou .j-review-topics .j-choice-pill)::-webkit-scrollbar {display:none}
+#jorlan-veiculos-app #comparador .j-topic-track {position:relative;display:flex;width:max-content;min-width:100%;padding:0;gap:4px;isolation:isolate}
+#jorlan-veiculos-app #comparador .j-topic-track button,
+#jorlan-veiculos-app #quem-ja-comprou .j-review-topics .j-choice-pill button {
+ position:relative;z-index:1;flex:1 0 auto;padding-inline:13px;min-height:44px;
+ border:0;border-radius:999px;white-space:nowrap;scroll-snap-align:none;
+ color:#234d70;background:transparent;touch-action:auto;
+}
+#jorlan-veiculos-app #comparador .j-topic-track button[aria-pressed=true],
+#jorlan-veiculos-app #quem-ja-comprou .j-review-topics .j-choice-pill button[data-current=true] {color:white;background:transparent;box-shadow:none}
+#jorlan-veiculos-app #comparador .j-topic-track .j-topic-marker {
+ display:block;position:absolute;inset:0 auto 0 0;z-index:0;pointer-events:none;
+ width:var(--slider-w,0);border-radius:999px;background:#195784;transform:translateX(var(--slider-x,0px));
+ transition:transform .25s cubic-bezier(.22,.65,.25,1),width .25s ease-out;
+}
+#jorlan-veiculos-app #comparador .j-topic-marker > span {display:none}
+#jorlan-veiculos-app #quem-ja-comprou .j-review-topics .j-choice-pill {position:relative;isolation:isolate;justify-content:flex-start;gap:4px;flex-wrap:nowrap;touch-action:auto}
+#jorlan-veiculos-app #quem-ja-comprou .j-review-topics .j-choice-pill > i {border-radius:999px;background:#195784;transition:transform .25s cubic-bezier(.22,.65,.25,1),width .25s ease-out}
+
+#jorlan-veiculos-app .j-photo-toggle button,#jorlan-veiculos-app .j-photo-pagination button {width:44px;min-width:44px;height:44px;min-height:44px;padding:0}
+#jorlan-veiculos-app :is(.j-photo-toggle,.j-photo-pagination) button svg {width:17px;height:17px}
+#jorlan-veiculos-app #quem-ja-comprou .j-review-card blockquote {font-size:clamp(13px,3.7vw,15px);line-height:1.53}
+#jorlan-veiculos-app #quem-ja-comprou .j-review-card :is(.j-review-bowtie,figcaption a) {display:none}
+#jorlan-veiculos-app #quem-ja-comprou .j-review-card figcaption {grid-template-columns:auto minmax(0,1fr)}
+#jorlan-veiculos-app #quem-ja-comprou .j-review-controls button:not(.j-review-play) {display:grid;place-items:center;padding:0;line-height:1}
+#jorlan-veiculos-app #quem-ja-comprou .j-review-controls button:not(.j-review-play) i{display:block;font-style:normal;line-height:1;transform:translateY(-.06em)}
+#jorlan-veiculos-app #lojas.j-bh-stores {padding-top:max(12px,calc(var(--section-space,28px) - 9px))}
+
+#jorlan-veiculos-app .j-contact-box :is(.jc-heading,.jc-proposal-head) h2 {font-size:clamp(23px,6.1vw,29px)}
+#jorlan-veiculos-app .j-contact-box .jc-vehicle strong {font-size:14px;line-height:1.2}
+#jorlan-veiculos-app .j-contact-box .jc-vehicle span {font-size:clamp(15px,4.4vw,19px);line-height:1.2}
+#jorlan-veiculos-app .jc-whatsapp .jc-field textarea {font-size:14px;line-height:1.5}
+#jorlan-veiculos-app .jc-whatsapp .jc-heading p {font-size:14px;line-height:1.45}
+#jorlan-veiculos-app :is(.jc-whatsapp,.jc-proposal-box) .jc-brand-row .jc-close {display:none}
+#jorlan-veiculos-app .j-contact-box > .jc-mobile-close {display:flex!important;position:sticky;top:0;justify-content:flex-end;height:0;z-index:5;padding-inline:12px;pointer-events:none}
+#jorlan-veiculos-app .j-contact-box > .jc-mobile-close .jc-close {position:static;pointer-events:auto;margin-top:9px;align-self:start;box-shadow:0 0 0 3px #fff}
+@media (prefers-reduced-motion:reduce) {
+ #jorlan-veiculos-app .j-nav-pill #links-secoes,
+ #jorlan-veiculos-app #comparador .j-plan-control::before,
+ #jorlan-veiculos-app #comparador .j-topic-track .j-topic-marker,
+ #jorlan-veiculos-app #quem-ja-comprou .j-review-topics .j-choice-pill > i {transition:none}
+}
+/* Keep both card actions within their hit areas, even on 320 px. */
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions.j-actions-mobile-direct > .j-button.j-green {font-size:clamp(11px,3.3vw,14px)!important}
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions.j-actions-mobile-direct > .j-button.j-green::before {width:15px;height:15px}
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions.j-actions-mobile-direct > .j-offer-proposal svg {width:14px}
+#jorlan-veiculos-app:has(#inicio .j-onix-vehicle) #ofertas.j-offer-stage .j-offer-bridge .j-offer-section-head {
+ grid-template-rows:auto auto minmax(clamp(186px,52vw,265px),1fr);
+}
+#jorlan-veiculos-app:has(#inicio .j-onix-vehicle) #ofertas.j-offer-stage .j-offer-bridge .j-offer-section-head::before {
+ background-image:linear-gradient(180deg,#101f31d6 0%,#11243884 38%,transparent 58%,#11203158 100%),url("assets/onix-hatch/onix-na-cidade.avif");
+}
+#jorlan-veiculos-app:has(#inicio .j-onix-vehicle) #ofertas .j-offer-bridge .j-offer-section-head .j-offer-price-block {
+ grid-area:2/1;padding:10px 18px 0;
+}
+#jorlan-veiculos-app #inicio .j-onix-vehicle .j-palette .j-color-label b {white-space:normal}
+#jorlan-veiculos-app #inicio .j-onix-vehicle .j-swatches:has(.j-swatch:nth-child(6)) .j-swatch {width:clamp(25px,6.5vw,33px)}
+@supports(-webkit-touch-callout:none) {
+ #jorlan-veiculos-app .jc-whatsapp .jc-field textarea:focus {font-size:16px}
+}

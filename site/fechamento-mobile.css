@@ -1,0 +1,10 @@
+/* The only layout adjustment in this pass: the price banner heading inset. */
+#jorlan-veiculos-app:has(#inicio .j-onix-vehicle) #ofertas .j-offer-bridge .j-offer-section-head .j-offer-heading-copy {padding-block-start:25px}
+@media (prefers-reduced-motion:no-preference) {
+ /* Interactive-only polish. No changes to typography, palettes, or resting geometry. */
+ #jorlan-veiculos-app #inicio .j-swatch > span {transition:box-shadow 165ms ease,transform 160ms cubic-bezier(.2,.72,.26,1)}
+ #jorlan-veiculos-app #inicio .j-swatch:active > span {transform:scale(.94)}
+ #jorlan-veiculos-app .j-mobile-filter-options button {transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+ #jorlan-veiculos-app .j-mobile-filter-confirm {transition:background-color 165ms ease}
+ #jorlan-veiculos-app #quem-ja-comprou .j-review-topics .j-choice-pill button {transition:color 170ms ease}
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="89" viewBox="0 0 130 89" fill="none">
+  <path d="m4 60 52 23 69-22-51-22z" fill="#406a93" opacity=".19"/>
+  <path d="m7 57 49 22 66-22v-4l-50-18z" fill="#b6c9cc"/>
+  <path d="m7 55 49 21 66-22-50-21z" fill="#f6f6ed"/>
+  <path d="m14 32 41 16v24L14 54z" fill="#3977aa"/>
+  <path d="m55 48 59-19v23L55 72z" fill="#679fce"/>
+  <path d="m18 36 33 13v17L18 52z" fill="#b6ddfa"/>
+  <path d="m18 49 33 13v4L18 53z" fill="#7ea7b6"/>
+  <path d="m60 49 50-16v15L60 65z" fill="#d7ebfa"/>
+  <path d="m61 62 49-17v4L60 66z" fill="#80b0d9"/>
+  <path d="m68 47 7-2-10 17-4 1zM93 38l6-2-11 17-7 3zM28 40l5 2-10 11-4-1z" fill="#edf6f4" opacity=".72"/>
+  <path d="M26 39v17m12-12v17m33-16v17m12-21v17m13-21v17" stroke="#487589" stroke-width="1.7"/>
+  <path d="m16 54 36 15m6 0 53-18" stroke="#f2f1df" stroke-width="2"/>
+  <path d="m52 67 8-2 5 2-8 3zM52 69l5 2 8-3v2l-8 3-5-2z" fill="#91adb7"/>
+  <path d="m10 23 45 17 62-20-45-16z" fill="#f7faff" stroke="#8ba6b1" stroke-linejoin="round"/>
+  <path d="m16 23 39 14 55-17-38-13z" fill="#d9e3e3"/>
+  <path d="m23 23 32 11 46-14-30-11z" fill="#e8eded"/>
+  <path d="m10 23 45 17v10L10 33z" fill="#195fa7"/>
+  <path d="m55 40 62-20v10L55 50z" fill="#134f91"/>
+  <path d="m10 32 45 17 62-20" stroke="#e3b34e" stroke-width="1.6"/>
+  <g transform="matrix(.93 -.305 0 1 63 43)">
+    <path d="M0-4h4v-2h6v2h5l-1.3 3H10v2H4v-2h-5z" fill="#eeb745" stroke="#fff5c9" stroke-width=".45"/>
+    <text x="18" y="0" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="7" letter-spacing=".5">JORLAN</text>
+  </g>
+</svg>

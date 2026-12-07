@@ -1,0 +1,5 @@
+/* Only the opening headline. The existing line break remains between the two phrases. */
+#jorlan-veiculos-app #inicio .j-hero-promo-frame .j-hero-promo-main:has(> .j-hero-opening-model) {
+ white-space:nowrap;
+ text-wrap:nowrap;
+}

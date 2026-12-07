@@ -1,0 +1,9 @@
+/* Independent title/action columns keep the CTA at the same height on both cards. */
+#jorlan-veiculos-app #comparador .j-compare-pair > .j-compare-choice > header {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) max-content;
+ column-gap:clamp(14px,1.55vw,25px);
+ align-items:start;
+}
+#jorlan-veiculos-app #comparador .j-compare-pair > .j-compare-choice > header > h3 {min-width:0;max-width:100%}
+#jorlan-veiculos-app #comparador .j-compare-pair > .j-compare-choice > header > .j-compare-switch {justify-self:end;align-self:start;white-space:nowrap}

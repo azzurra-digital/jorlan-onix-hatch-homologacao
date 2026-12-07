@@ -1,0 +1,7 @@
+/* Do not decorate headings when a section receives anchor focus. */
+#jorlan-veiculos-app :is(.j-offer-sample:focus-visible .j-offer-head h3,.j-offer-compare:focus-visible .j-compare-head h2) {text-decoration:none}
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-sample[data-intro] .j-offer-car>img {opacity:1}
+#jorlan-veiculos-app #ofertas .j-gallery .j-offer-sample[data-motion-pending] .j-offer-car>img {transform:none}
+
+/* Keep programmatic focus without outlining the entire menu destination. */
+#jorlan-veiculos-app #conteudo :is(#inicio,#ofertas,#comparador,#quem-ja-comprou,#lojas)[tabindex="-1"]:focus {outline:none}

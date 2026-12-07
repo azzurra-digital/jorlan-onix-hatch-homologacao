@@ -1,0 +1,141 @@
+.j-mobile-finance,.j-short-trade{display:none}
+/* Rodada 1: Financiamento */
+@media(max-width:600px){
+#jorlan-veiculos-app .j-compare-notes>.j-financing-terms{display:none}
+#jorlan-veiculos-app .j-compare-notes>.j-mobile-finance{display:grid;gap:12px}
+#jorlan-veiculos-app .j-mobile-finance>dl{margin:0;display:grid}
+#jorlan-veiculos-app .j-mobile-term{display:grid;grid-template-columns:minmax(65px,.7fr) minmax(0,1.3fr);align-items:start;gap:9px;padding:8px 0;border-block-end:1px solid #ffffff40}
+#jorlan-veiculos-app .j-mobile-term dt{font:600 13px/1.4 var(--j-font);color:#d9ebfa}
+#jorlan-veiculos-app .j-mobile-term dd{margin:0;display:grid;gap:6px;text-align:end;min-width:0}
+#jorlan-veiculos-app .j-mobile-term-value strong{display:block;font-size:15px;line-height:1.25;color:#fff;font-variant-numeric:tabular-nums}
+#jorlan-veiculos-app .j-mobile-term-value small{display:block;font-size:11px;line-height:1.3;color:#d5e8f8;overflow-wrap:anywhere}
+#jorlan-veiculos-app .j-mobile-finance-details summary{cursor:pointer;min-height:44px;align-content:center;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#jorlan-veiculos-app .j-mobile-finance-details dl{margin:0;padding:9px 0 3px;font-size:13px;line-height:1.45}
+}
+/* Rodada 2: Cards do comparador */
+@media(max-width:600px){
+#jorlan-veiculos-app .j-offer-compare{padding:15px}
+#jorlan-veiculos-app .j-compare-head{gap:5px}
+#jorlan-veiculos-app .j-compare-kicker{font-size:12px;letter-spacing:.045em}
+#jorlan-veiculos-app .j-compare-pair{gap:10px;margin-top:14px}
+#jorlan-veiculos-app .j-compare-choice{padding:12px;border-radius:15px}
+#jorlan-veiculos-app .j-compare-choice header{gap:4px;align-items:start}
+#jorlan-veiculos-app .j-compare-choice h3{font-size:17px;line-height:1.19;letter-spacing:-.027em}
+#jorlan-veiculos-app .j-compare-car-stage{min-height:0;margin-block:7px 5px}
+#jorlan-veiculos-app .j-compare-choice footer{gap:7px}
+#jorlan-veiculos-app .j-compare-deal{font-size:13px;min-height:44px;gap:5px}
+}
+/* Rodada 3: Resumo de preços */
+@media(max-width:600px){
+#jorlan-veiculos-app .j-wallet-summary{padding:13px;margin-top:13px;gap:9px;border-radius:15px}
+#jorlan-veiculos-app .j-wallet-summary h3{font-size:18px;line-height:1.18}
+#jorlan-veiculos-app .j-price-rows{margin:0;gap:0}
+#jorlan-veiculos-app .j-price-rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(93px,.85fr);gap:7px;padding-block:9px}
+#jorlan-veiculos-app .j-price-rows dt{font-size:13px;line-height:1.3}
+#jorlan-veiculos-app .j-price-rows dd{text-align:end;margin:0}
+#jorlan-veiculos-app .j-price-rows dd strong{font-size:15px;white-space:nowrap}
+#jorlan-veiculos-app .j-price-rows dd small{font-size:11px;line-height:1.25}
+#jorlan-veiculos-app .j-wallet-summary .j-plan-restore{font-size:13px;line-height:1.25;justify-self:stretch}
+#jorlan-veiculos-app .j-compare-price > strong{font-size:clamp(20px,6.4vw,26px);letter-spacing:-.035em}
+}
+/* Rodada 4: Abas e painel */
+@media(max-width:600px){
+#jorlan-veiculos-app .j-compare-topics{margin-top:18px;gap:8px}
+#jorlan-veiculos-app .j-compare-topics>strong{font-size:17px;line-height:1.22}
+#jorlan-veiculos-app .j-compare-topics .j-topic-rail{border-radius:12px}
+#jorlan-veiculos-app .j-compare-topics button{font-size:13px;min-height:44px}
+#jorlan-veiculos-app .j-topic-marker{font-size:13px}
+#jorlan-veiculos-app .j-compare-readout{padding:14px;border-radius:16px;gap:12px}
+#jorlan-veiculos-app .j-compare-reading{padding:0;gap:7px}
+#jorlan-veiculos-app .j-compare-metric>p{font-size:12px;margin:0}
+#jorlan-veiculos-app .j-compare-metric h3{font-size:clamp(21px,6vw,25px);line-height:1.12}
+#jorlan-veiculos-app .j-compare-readout>.j-button{min-height:46px;justify-content:center;font-size:14px}
+}
+@media(max-width:600px){
+#jorlan-veiculos-app .j-mobile-finance{--finance-key-display:inline-flex;gap:5px}
+#jorlan-veiculos-app .j-compare-notes .j-mobile-finance-key{gap:5px 10px;flex-wrap:wrap;font-size:12px;line-height:1.25;margin:0 0 3px;color:#e3f0fb}
+#jorlan-veiculos-app .j-mobile-finance-key span{display:inline-flex;align-items:center;gap:5px}
+#jorlan-veiculos-app :is(.j-mobile-finance-key b,.j-mobile-term-number){justify-content:center;align-items:center;min-width:18px;height:18px;border-radius:5px;background:#ffffff20;color:#f3f9ff;font-size:11px}
+#jorlan-veiculos-app .j-mobile-term{padding-block:6px}
+#jorlan-veiculos-app .j-mobile-term-value{display:flex;align-items:center;justify-content:flex-end;gap:5px}
+#jorlan-veiculos-app .j-mobile-term-value small{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#jorlan-veiculos-app .j-mobile-finance-details summary{min-height:40px}
+}
+/* Rodada 5: Texto, condições e seletor */
+@media(max-width:600px){
+#jorlan-veiculos-app .j-full-trade{display:none}
+#jorlan-veiculos-app .j-short-trade{display:inline}
+#jorlan-veiculos-app .j-compare-notes p{font-size:14px;line-height:1.5;margin-block:5px 8px}
+#jorlan-veiculos-app .j-compare-notes .j-compare-common{font-size:12px;line-height:1.4}
+#jorlan-veiculos-app .j-compare-metric>span{font-size:13px;line-height:1.35}
+#jorlan-veiculos-app .j-mobile-finance-details dl>div+div{margin-top:10px}
+#jorlan-veiculos-app .j-mobile-finance-details dt{font-weight:700}
+#jorlan-veiculos-app .j-mobile-finance-details dd{margin:3px 0;color:#e5f2fc}
+#jorlan-veiculos-app .j-picker-detail strong{font-size:14px;line-height:1.25}
+#jorlan-veiculos-app .j-picker-detail small{font-size:12px;font-variant-numeric:tabular-nums}
+}
+/* Rodada 6: Galeria */
+@media(max-width:600px){
+#jorlan-veiculos-app .j-onix-photos{border-radius:16px;scroll-margin-top:90px}
+#jorlan-veiculos-app .j-photo-header{inset:10px 10px auto;gap:6px}
+#jorlan-veiculos-app .j-photo-header h2{font-size:12px;padding:6px 8px}
+#jorlan-veiculos-app .j-photo-toggle{padding:2px}
+#jorlan-veiculos-app .j-photo-toggle svg{width:20px;height:20px}
+#jorlan-veiculos-app .j-photo-slide[data-layout] .j-photo-word{font-size:min(25cqw,78px)}
+#jorlan-veiculos-app .j-photo-slide[data-layout=detail] .j-photo-word{font-size:14cqw}
+#jorlan-veiculos-app .j-photo-footer{padding:11px;gap:6px}
+#jorlan-veiculos-app .j-photo-caption strong{font-size:15px;line-height:1.25}
+#jorlan-veiculos-app .j-photo-count{font-size:11px;white-space:nowrap}
+}
+/* Rodada 7: Perguntas */
+@media(max-width:600px){
+#jorlan-veiculos-app .j-offer-questions{scroll-margin-top:88px;gap:11px;margin-top:25px}
+#jorlan-veiculos-app .j-offer-questions h2{font-size:clamp(24px,7.6vw,30px);line-height:1.15}
+#jorlan-veiculos-app .j-headline-car{margin-inline-end:3px}
+#jorlan-veiculos-app .j-faq-item{border-radius:13px;padding-inline:13px}
+#jorlan-veiculos-app .j-faq-item + .j-faq-item{margin-top:7px}
+#jorlan-veiculos-app .j-faq-item>.j-faq-toggle{font-size:14px;font-weight:650;padding-block:10px}
+#jorlan-veiculos-app .j-faq-toggle i{width:27px;height:27px}
+#jorlan-veiculos-app .j-faq-toggle:focus-visible{outline:2px solid #27659a;outline-offset:2px}
+#jorlan-veiculos-app .j-faq-fold p{line-height:1.46;font-size:13px}
+#jorlan-veiculos-app .j-faq-fold a{min-height:44px;align-items:center}
+}
+/* Rodada 8: Depoimentos */
+@media(max-width:600px){
+#jorlan-veiculos-app .j-review-viewport{--review-gap:10px}
+#jorlan-veiculos-app .j-review-list{padding-inline-start:var(--page-gutter)}
+#jorlan-veiculos-app .j-review-card{width:min(84vw,390px);padding:15px;border-radius:15px}
+#jorlan-veiculos-app .j-review-card figure{min-width:0;gap:11px}
+#jorlan-veiculos-app .j-review-card blockquote{font-size:15px;font-weight:490;line-height:1.48;letter-spacing:-.015em}
+#jorlan-veiculos-app .j-review-card figcaption{gap:7px;font-size:13px}
+#jorlan-veiculos-app .j-review-author{min-width:0}
+#jorlan-veiculos-app .j-review-author small,#jorlan-veiculos-app .j-review-card figcaption a{font-size:11px}
+#jorlan-veiculos-app .j-review-rating{font-size:15px}
+#jorlan-veiculos-app .j-review-controls{margin-top:12px}
+}
+/* Rodada 9: Lojas */
+@media(max-width:600px){
+#jorlan-veiculos-app .j-bh-info{border-radius:16px;padding:13px;gap:10px}
+#jorlan-veiculos-app .j-bh-stores .j-bh-detail h3{font-size:21px;line-height:1.15;margin-bottom:3px}
+#jorlan-veiculos-app .j-bh-stores .j-bh-detail address{font-size:13px;line-height:1.42;margin-bottom:8px}
+#jorlan-veiculos-app .j-bh-info .j-choice-pill{gap:2px}
+#jorlan-veiculos-app .j-bh-info .j-choice-pill button{font-size:12px}
+#jorlan-veiculos-app .j-bh-actions :is(button,a){font-size:13px;padding-inline:9px}
+#jorlan-veiculos-app .j-bh-actions svg{width:20px;height:20px}
+#jorlan-veiculos-app .j-bh-location{border-radius:12px}
+#jorlan-veiculos-app .j-bh-location-copy{font-size:13px;line-height:1.45}
+#jorlan-veiculos-app .j-bh-location summary{font-size:12px}
+}
+/* Rodada 10: Telas estreitas */
+@media(max-width:600px){
+#jorlan-veiculos-app .j-compare-highlight{min-width:0;font-size:12px;line-height:1.24}
+#jorlan-veiculos-app .j-compare-highlight svg{width:17px;height:17px;flex:none}
+#jorlan-veiculos-app .j-compare-switch{font-size:12px;padding-inline:8px}
+#jorlan-veiculos-app .j-plan-values{gap:5px}
+#jorlan-veiculos-app .j-plan-values strong{font-size:clamp(13px,4.1vw,18px);white-space:nowrap}
+#jorlan-veiculos-app .j-plan-values small{font-size:11px}
+#jorlan-veiculos-app .j-mobile-term-value strong{overflow-wrap:anywhere}
+#jorlan-veiculos-app .j-review-topics button{font-size:14px;min-height:44px;line-height:1.3}
+#jorlan-veiculos-app .j-review-controls .j-review-play{font-size:13px}
+#jorlan-veiculos-app .j-bh-actions small{font-size:10px;line-height:1.2}
+}

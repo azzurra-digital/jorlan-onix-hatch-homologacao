@@ -1,0 +1,7 @@
+
+#jorlan-veiculos-app #inicio .j-hero-copy-two-lines {display:none}
+@media screen and (min-width:900px) {
+ #jorlan-veiculos-app #inicio .j-hero-copy-original {display:none}
+ #jorlan-veiculos-app #inicio .j-hero-copy-two-lines {display:block}
+ #jorlan-veiculos-app #inicio .j-hero-promo-main .j-hero-copy-two-lines > span {display:block;white-space:nowrap;text-wrap:nowrap}
+}

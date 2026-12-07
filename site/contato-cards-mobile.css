@@ -1,0 +1,48 @@
+@media (max-width: 600px) {
+  #jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions.j-offer-actions-reveal {
+    grid-template-columns:minmax(0,1.74fr) minmax(0,1fr);
+    gap:0 7px;
+    align-items:start;
+  }
+  #jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions-reveal:not(:has(.j-compare-card-action)) {
+    grid-template-columns:minmax(0,1fr);
+  }
+  #jorlan-veiculos-app .j-offer-contact-toggle {
+    box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1fr) auto;
+    align-items:center; gap:5px; width:100%; min-width:0; min-height:46px;
+    padding:5px 8px; border:1px solid #123b66; border-radius:9px;
+    background:#123b66; color:#fff; text-align:center; cursor:pointer;
+    font:680 clamp(11px,3.18vw,14px)/1.21 var(--j-font);
+  }
+  #jorlan-veiculos-app .j-offer-contact-toggle svg {
+    width:14px; height:14px; transform:rotate(0); transition:transform 245ms cubic-bezier(.22,1,.36,1);
+  }
+  #jorlan-veiculos-app .j-offer-contact-toggle[aria-expanded=true] svg { transform:rotate(180deg); }
+  #jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions-reveal .j-compare-card-action button {
+    min-height:46px; width:100%; font-size:clamp(11px,3.15vw,14px); gap:4px;
+  }
+  #jorlan-veiculos-app .j-offer-actions-reveal .j-offer-contact-reveal {
+    grid-column:1 / -1; display:grid; min-width:0; grid-template-rows:0fr;
+    transition:grid-template-rows 260ms cubic-bezier(.22,1,.36,1);
+  }
+  #jorlan-veiculos-app .j-offer-actions-reveal[data-expanded=true] .j-offer-contact-reveal { grid-template-rows:1fr; }
+  #jorlan-veiculos-app .j-offer-contact-clip { min-height:0; min-width:0; overflow:hidden; }
+  #jorlan-veiculos-app .j-offer-contact-choices {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:7px;
+    margin-top:9px; padding:8px 0 2px; border-top:1px solid #cadbe9;
+  }
+  #jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions-reveal .j-offer-contact-choices :is(.j-button.j-green,.j-offer-proposal) {
+    display:flex; align-items:center; justify-content:center; grid-column:auto; min-width:0; min-height:44px;
+    padding:4px 3px; gap:4px; border-radius:9px; font-size:clamp(11px,3.1vw,13px)!important;
+    line-height:1.18; white-space:normal; text-align:center;
+  }
+  #jorlan-veiculos-app #ofertas .j-gallery .j-offer-actions-reveal .j-offer-contact-choices .j-button.j-green { background:#c6edd1; color:#16482e; }
+  #jorlan-veiculos-app .j-offer-contact-choices .j-button img { width:16px; height:16px; flex:none; }
+  #jorlan-veiculos-app .j-offer-contact-choices .j-offer-proposal svg { width:16px; height:16px; flex:none; }
+  #jorlan-veiculos-app .j-offer-contact-toggle:focus-visible { outline:2px solid #225e90; outline-offset:2px; }
+  #jorlan-veiculos-app .j-offer-contact-choices :is(button,a):focus-visible { outline:2px solid #225e90; outline-offset:-3px; }
+  @media(prefers-reduced-motion:reduce) {
+    #jorlan-veiculos-app .j-offer-contact-reveal,
+    #jorlan-veiculos-app .j-offer-contact-toggle svg { transition:none!important; }
+  }
+}
